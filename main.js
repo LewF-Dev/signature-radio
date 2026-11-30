@@ -835,12 +835,11 @@ window.SRUK_initHeroEffect = function initHeroEffect() {
   const clientChristmasPreviewExpiresAt = Date.parse('2026-12-27T00:00:00Z');
   const isClientChristmasPreview = params.get('christmas-preview') === clientChristmasPreviewToken &&
     Date.now() < clientChristmasPreviewExpiresAt;
-  const forcedEffect = isLocalPreview
-    ? params.get('hero-effect')
-    : isClientChristmasPreview ? 'snow' : null;
+  const forcedEffect = isLocalPreview ? params.get('hero-effect') : null;
   const testDate = isLocalPreview ? params.get('hero-effect-date') : null;
   function getSelectedEffect() {
     if (forcedEffect === 'snow' || forcedEffect === 'rain') return forcedEffect;
+    if (isClientChristmasPreview && Date.now() < clientChristmasPreviewExpiresAt) return 'snow';
     let date = new Date();
     if (testDate && /^\d{4}-\d{2}-\d{2}$/.test(testDate)) {
       const parsedTestDate = new Date(testDate + 'T12:00:00Z');
