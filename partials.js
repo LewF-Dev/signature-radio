@@ -131,6 +131,21 @@
   const ticker = document.querySelector('.ticker-wrap');
   if (ticker && ticker.parentNode) ticker.parentNode.insertBefore(phoneMasthead, ticker.nextSibling);
 
+  // Extend the masthead glass above the viewport only while it is pinned,
+  // keeping the station ticker clear during the initial page view.
+  let mastheadCheckQueued = false;
+  function syncMastheadPinnedState() {
+    if (mastheadCheckQueued) return;
+    mastheadCheckQueued = true;
+    requestAnimationFrame(() => {
+      mastheadCheckQueued = false;
+      phoneMasthead.classList.toggle('is-pinned', phoneMasthead.getBoundingClientRect().top <= 0);
+    });
+  }
+  window.addEventListener('scroll', syncMastheadPinnedState, { passive: true });
+  window.addEventListener('resize', syncMastheadPinnedState, { passive: true });
+  syncMastheadPinnedState();
+
   // Inject footer
   const footerTarget = document.getElementById('footer-mount');
   if (footerTarget) footerTarget.outerHTML = footerHTML;

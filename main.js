@@ -451,6 +451,7 @@ window.SRUK_initHeroRain = function initHeroRain() {
   if (typeof window.SRUK.cleanupHeroRain === 'function') window.SRUK.cleanupHeroRain();
   const heroAmbient = document.getElementById('heroAmbientVisualizer');
   if (!heroAmbient) return;
+  heroAmbient.classList.remove('is-snow');
   const hero = document.getElementById('siteHero');
   const lightweightRain = document.body.classList.contains('tablet-layout') ||
     window.matchMedia('(max-width: 1366px) and (pointer: coarse)').matches;
@@ -541,7 +542,353 @@ window.SRUK_initHeroRain = function initHeroRain() {
     window.SRUK.cleanupHeroRain = null;
   };
 };
-window.SRUK_initHeroRain();
+/* Seasonal hero atmosphere. Snow is selected for 1–26 December (UK time);
+   the existing rain effect remains the default for the rest of the year.
+   Localhost-only URL controls are available for previewing both effects and
+   checking the date boundary without exposing Christmas visuals off-season. */
+window.SRUK_initHeroSnow = function initHeroSnow() {
+  if (typeof window.SRUK.cleanupHeroSnow === 'function') window.SRUK.cleanupHeroSnow();
+  const heroAmbient = document.getElementById('heroAmbientVisualizer');
+  if (!heroAmbient) return;
+
+  const hero = document.getElementById('siteHero');
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d', { alpha: true });
+  if (!context) return;
+
+  heroAmbient.replaceChildren(canvas);
+  heroAmbient.classList.add('is-snow');
+  heroAmbient.classList.remove('is-light-rain');
+  canvas.className = 'hero-snow-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const coarsePointer = window.matchMedia('(pointer: coarse)');
+  const frameInterval = coarsePointer.matches ? 1000 / 24 : 1000 / 30;
+  let flakes = [];
+  let width = 0;
+  let height = 0;
+  let pixelRatio = 1;
+  let lastFrame = 0;
+  let animationFrame = 0;
+  let visible = true;
+  let resizeObserver = null;
+  let visibilityObserver = null;
+
+  function makeFlake() {
+    const depthRoll = Math.random();
+    const depth = depthRoll < 0.42 ? 0 : depthRoll < 0.78 ? 1 : 2;
+    const shapeRoll = Math.random();
+    const roundShapeChance = depth === 0 ? 0.72 : depth === 1 ? 0.5 : 0.4;
+    const shape = shapeRoll < roundShapeChance ? 'round' : shapeRoll < roundShapeChance + 0.3 ? 'branch' : 'irregular';
+    const radius = depth === 0
+      ? 0.5 + Math.random() * 0.85
+      : depth === 1
+        ? 1 + Math.random() * 1.25
+        : 1.9 + Math.random() * 1.55;
+    const armCount = 5 + Math.floor(Math.random() * 3);
+    const fallSpeed = depth === 0
+      ? 8 + Math.random() * 9
+      : depth === 1
+        ? 18 + Math.random() * 18
+        : 34 + Math.random() * 30;
+    const windRange = depth === 0 ? 12 : depth === 1 ? 30 : 56;
+    const motionStyle = Math.floor(Math.random() * 4);
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: radius,
+      fallSpeed: fallSpeed,
+      sway: 2 + Math.random() * (depth === 0 ? 8 : depth === 1 ? 15 : 22),
+      windRange: windRange,
+      windVelocity: (Math.random() - 0.5) * windRange * 0.9,
+      windTarget: (Math.random() - 0.5) * windRange * 1.5,
+      gustCountdown: Math.random() * 2.2,
+      gustInterval: motionStyle === 2 ? 0.5 + Math.random() * 1.1 : 1.1 + Math.random() * 3.2,
+      gustResponsiveness: 0.8 + Math.random() * 2.2,
+      sharedWind: Math.random() * 0.1,
+      motionStyle: motionStyle,
+      swayRate: 0.3 + Math.random() * 2.1,
+      swayPhase: Math.random() * Math.PI * 2,
+      flutterRate: 1.2 + Math.random() * 3.2,
+      flutterPhase: Math.random() * Math.PI * 2,
+      flutterStrength: Math.random() * (depth === 0 ? 3 : depth === 1 ? 8 : 15),
+      eddyRate: 0.45 + Math.random() * 0.9,
+      eddyStrength: 1 + Math.random() * (depth === 0 ? 4 : depth === 1 ? 9 : 16),
+      phase: Math.random() * Math.PI * 2,
+      eddyPhase: Math.random() * Math.PI * 2,
+      rotation: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 1.2,
+      shape: shape,
+      arms: Array.from({ length: armCount }, function () {
+        return { length: 0.68 + Math.random() * 0.38, branch: 0.28 + Math.random() * 0.32 };
+      }),
+      outline: Array.from({ length: 8 }, function () { return 0.62 + Math.random() * 0.52; }),
+      depth: depth
+    };
+  }
+
+  function resize() {
+    width = heroAmbient.clientWidth;
+    height = heroAmbient.clientHeight;
+    if (!width || !height) return;
+    pixelRatio = Math.min(window.devicePixelRatio || 1, coarsePointer.matches ? 1.2 : 1.5);
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    const area = width * height;
+    const minCount = coarsePointer.matches ? 32 : 48;
+    const maxCount = coarsePointer.matches ? 82 : 120;
+    const targetCount = Math.max(minCount, Math.min(maxCount, Math.round(area / (coarsePointer.matches ? 11000 : 9000))));
+    while (flakes.length < targetCount) flakes.push(makeFlake());
+    flakes.length = targetCount;
+    flakes.forEach(function (flake) {
+      flake.x = Math.min(flake.x, width);
+      flake.y = Math.min(flake.y, height);
+    });
+    renderStatic();
+  }
+
+  function renderStatic() {
+    if (!width || !height) return;
+    context.clearRect(0, 0, width, height);
+    flakes.forEach(drawFlake);
+  }
+
+  function drawFlake(flake) {
+    const opacity = [0.13, 0.24, 0.4][flake.depth];
+    const color = 'rgba(236, 243, 250, ' + opacity + ')';
+    const radius = flake.radius;
+    if (flake.shape === 'round') {
+      context.beginPath();
+      context.arc(flake.x, flake.y, radius, 0, Math.PI * 2);
+      context.fillStyle = color;
+      context.fill();
+      return;
+    }
+
+    context.save();
+    context.translate(flake.x, flake.y);
+    context.rotate(flake.rotation);
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    context.lineWidth = Math.max(0.55, radius * 0.26);
+
+    if (flake.shape === 'branch') {
+      context.beginPath();
+      flake.arms.forEach(function (arm, index) {
+        const angle = index / flake.arms.length * Math.PI * 2;
+        const length = radius * arm.length;
+        const tipX = Math.cos(angle) * length;
+        const tipY = Math.sin(angle) * length;
+        const branchStartX = Math.cos(angle) * length * 0.52;
+        const branchStartY = Math.sin(angle) * length * 0.52;
+        const branchLength = length * arm.branch;
+        const branchAngle = 0.72;
+        context.moveTo(0, 0);
+        context.lineTo(tipX, tipY);
+        context.moveTo(branchStartX, branchStartY);
+        context.lineTo(
+          branchStartX + Math.cos(angle - branchAngle) * branchLength,
+          branchStartY + Math.sin(angle - branchAngle) * branchLength
+        );
+        if (index % 2 === 0) {
+          context.moveTo(branchStartX, branchStartY);
+          context.lineTo(
+            branchStartX + Math.cos(angle + branchAngle) * branchLength * 0.72,
+            branchStartY + Math.sin(angle + branchAngle) * branchLength * 0.72
+          );
+        }
+      });
+      context.strokeStyle = color;
+      context.stroke();
+    } else {
+      context.beginPath();
+      flake.outline.forEach(function (scale, index) {
+        const angle = index / flake.outline.length * Math.PI * 2;
+        const pointX = Math.cos(angle) * radius * scale;
+        const pointY = Math.sin(angle) * radius * scale;
+        if (index === 0) context.moveTo(pointX, pointY);
+        else context.lineTo(pointX, pointY);
+      });
+      context.closePath();
+      context.fillStyle = color;
+      context.fill();
+      context.beginPath();
+      context.moveTo(0, 0);
+      context.lineTo(radius * 1.1, radius * 0.28);
+      context.moveTo(radius * 0.1, radius * -0.15);
+      context.lineTo(radius * -0.62, radius * -0.72);
+      context.strokeStyle = color;
+      context.stroke();
+    }
+    context.restore();
+  }
+
+  function animate(timestamp) {
+    animationFrame = 0;
+    if (!visible || document.hidden || reducedMotion.matches || !width || !height) return;
+    if (lastFrame && timestamp - lastFrame < frameInterval) {
+      animationFrame = window.requestAnimationFrame(animate);
+      return;
+    }
+    const delta = lastFrame ? Math.min((timestamp - lastFrame) / 1000, 0.06) : 0.016;
+    lastFrame = timestamp;
+    context.clearRect(0, 0, width, height);
+    const seconds = timestamp / 1000;
+    const breeze = Math.sin(seconds * 0.23) * 0.54 +
+      Math.sin(seconds * 0.61 + 1.3) * 0.29 +
+      Math.sin(seconds * 1.07 + 2.1) * 0.17;
+    flakes.forEach(function (flake) {
+      flake.phase += delta * (0.55 + flake.radius * 0.12);
+      flake.rotation += flake.spin * delta;
+      flake.gustCountdown -= delta;
+      if (flake.gustCountdown <= 0) {
+        flake.windTarget = (Math.random() - 0.5) * flake.windRange * 2;
+        flake.gustCountdown = flake.gustInterval * (0.72 + Math.random() * 0.76);
+      }
+      const windEase = 1 - Math.exp(-delta * flake.gustResponsiveness);
+      flake.windVelocity += (flake.windTarget - flake.windVelocity) * windEase;
+      const sway = Math.sin(seconds * flake.swayRate + flake.swayPhase) * flake.sway;
+      const flutter = Math.sin(seconds * flake.flutterRate + flake.flutterPhase) * flake.flutterStrength;
+      const eddy = Math.sin(seconds * flake.eddyRate + flake.eddyPhase) * flake.eddyStrength;
+      let personalWind = flake.windVelocity;
+      if (flake.motionStyle === 1) personalWind = flake.windVelocity * 0.45 + sway;
+      else if (flake.motionStyle === 2) personalWind = flake.windVelocity * 0.7 + sway * 0.55 + flutter;
+      else if (flake.motionStyle === 3) personalWind = flake.windVelocity * 0.35 + sway * 0.7 + eddy + flutter * 0.35;
+      const broadBreeze = breeze * flake.windRange * flake.sharedWind;
+      const lift = Math.sin(flake.phase * 0.37 + flake.eddyPhase) * 3;
+      flake.y += (flake.fallSpeed + lift) * delta;
+      flake.x += (personalWind + broadBreeze) * delta;
+      if (flake.y - flake.radius > height) {
+        flake.y = -flake.radius;
+        flake.x = Math.random() * width;
+      }
+      if (flake.x < -flake.radius * 2) flake.x = width + flake.radius;
+      else if (flake.x > width + flake.radius * 2) flake.x = -flake.radius;
+      drawFlake(flake);
+    });
+    animationFrame = window.requestAnimationFrame(animate);
+  }
+
+  function syncAnimation() {
+    if (reducedMotion.matches) {
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+      lastFrame = 0;
+      renderStatic();
+      return;
+    }
+    if (visible && !document.hidden && !animationFrame) {
+      lastFrame = 0;
+      animationFrame = window.requestAnimationFrame(animate);
+    } else if ((!visible || document.hidden) && animationFrame) {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+      lastFrame = 0;
+    }
+  }
+
+  resize();
+  resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(heroAmbient);
+  if (hero && 'IntersectionObserver' in window) {
+    visibilityObserver = new IntersectionObserver(function (entries) {
+      visible = entries.some(function (entry) { return entry.isIntersecting; });
+      hero.classList.toggle('hero-effects-paused', !visible);
+      syncAnimation();
+    });
+    visibilityObserver.observe(hero);
+  }
+  function onVisibilityChange() { syncAnimation(); }
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncAnimation);
+  else reducedMotion.addListener(syncAnimation);
+  syncAnimation();
+
+  window.SRUK.cleanupHeroSnow = function () {
+    if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    resizeObserver?.disconnect();
+    visibilityObserver?.disconnect();
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    if (reducedMotion.removeEventListener) reducedMotion.removeEventListener('change', syncAnimation);
+    else reducedMotion.removeListener(syncAnimation);
+    hero?.classList.remove('hero-effects-paused');
+    heroAmbient.classList.remove('is-snow');
+    heroAmbient.replaceChildren();
+    window.SRUK.cleanupHeroSnow = null;
+  };
+};
+
+window.SRUK_initHeroEffect = function initHeroEffect() {
+  if (typeof window.SRUK.cleanupHeroEffect === 'function') window.SRUK.cleanupHeroEffect();
+  const heroAmbient = document.getElementById('heroAmbientVisualizer');
+  if (!heroAmbient) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const isLocalPreview = window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1';
+  const forcedEffect = isLocalPreview ? params.get('hero-effect') : null;
+  const testDate = isLocalPreview ? params.get('hero-effect-date') : null;
+  function getSelectedEffect() {
+    if (forcedEffect === 'snow' || forcedEffect === 'rain') return forcedEffect;
+    let date = new Date();
+    if (testDate && /^\d{4}-\d{2}-\d{2}$/.test(testDate)) {
+      const parsedTestDate = new Date(testDate + 'T12:00:00Z');
+      if (!Number.isNaN(parsedTestDate.getTime())) date = parsedTestDate;
+    }
+    const dateParts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/London',
+      month: 'numeric',
+      day: 'numeric'
+    }).formatToParts(date);
+    const month = Number(dateParts.find(function (part) { return part.type === 'month'; })?.value);
+    const day = Number(dateParts.find(function (part) { return part.type === 'day'; })?.value);
+    return month === 12 && day <= 26 ? 'snow' : 'rain';
+  }
+
+  let activeEffect = '';
+  let dateCheckTimer = 0;
+  function syncEffect() {
+    const nextEffect = getSelectedEffect();
+    const heroImage = document.querySelector('#siteHero .hero-img');
+    const hatPreview = new URLSearchParams(window.location.search).get('preview');
+    const holidayImage = hatPreview === 'hat-v3'
+      ? 'Signature-radio-custom-hero-2-christmas-v3.jpg'
+      : hatPreview === 'hat-v4'
+        ? 'Signature-radio-custom-hero-2-christmas-v4.jpg'
+        : 'Signature-radio-custom-hero-2-christmas-v2.jpg';
+    const requestedImage = nextEffect === 'snow'
+      ? holidayImage
+      : 'Signature-radio-custom-hero-2.jpeg';
+    if (heroImage && !heroImage.src.endsWith(requestedImage)) heroImage.src = requestedImage;
+    if (nextEffect === activeEffect) return;
+    if (typeof window.SRUK.cleanupHeroSnow === 'function') window.SRUK.cleanupHeroSnow();
+    if (typeof window.SRUK.cleanupHeroRain === 'function') window.SRUK.cleanupHeroRain();
+    activeEffect = nextEffect;
+    // Keep both renderers available; only the scheduled effect is initialized.
+    if (activeEffect === 'snow') window.SRUK_initHeroSnow();
+    else window.SRUK_initHeroRain();
+  }
+
+  function onVisibilityChange() { if (!document.hidden) syncEffect(); }
+  syncEffect();
+  dateCheckTimer = window.setInterval(syncEffect, 60 * 1000);
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  window.SRUK.cleanupHeroEffect = function () {
+    window.clearInterval(dateCheckTimer);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    if (typeof window.SRUK.cleanupHeroSnow === 'function') window.SRUK.cleanupHeroSnow();
+    if (typeof window.SRUK.cleanupHeroRain === 'function') window.SRUK.cleanupHeroRain();
+    activeEffect = '';
+    window.SRUK.cleanupHeroEffect = null;
+  };
+};
+
+window.SRUK_initHeroEffect();
 
 /* ── Live Player ──────────────────────────────────────
    Plays the live Shoutcast stream. Fetches now-playing

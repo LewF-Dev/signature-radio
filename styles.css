@@ -5596,6 +5596,21 @@ body .presenter-bubble.is-footer-visible.is-tab-slinging-away {
   mask-image: linear-gradient(90deg, #000 0%, #000 44%, rgba(0,0,0,0.78) 58%, rgba(0,0,0,0.3) 73%, transparent 87%);
 }
 
+/* Seasonal snowfall uses a light canvas field above the hero image. */
+.home-page .hero-ambient-visualizer.is-snow {
+  display: block;
+  opacity: 1;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.82), #000 16%, #000 84%, rgba(0,0,0,0.72));
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.82), #000 16%, #000 84%, rgba(0,0,0,0.72));
+}
+.home-page .hero-snow-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
 .home-page .hero-rain-column {
   display: block;
   position: absolute;
@@ -5938,6 +5953,56 @@ body .presenter-bubble.is-footer-visible.is-tab-slinging-away {
   height: auto;
   margin: 0;
 }
+
+/* Keep the compact touch navigation available after the ticker scrolls away.
+   Its glass surface keeps page content legible beneath the pinned row. */
+.page-phone-masthead {
+  --masthead-glass-color: rgba(8,8,8,0.82);
+  position: sticky;
+  top: 0;
+  z-index: 180;
+  isolation: isolate;
+  background: transparent;
+  border-bottom: 0;
+}
+
+.page-phone-masthead::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 -10px;
+  pointer-events: none;
+  background: var(--masthead-glass-color);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, rgba(0,0,0,0.99) 88%, rgba(0,0,0,0.95) 90%, rgba(0,0,0,0.87) 92%, rgba(0,0,0,0.74) 94%, rgba(0,0,0,0.55) 96%, rgba(0,0,0,0.31) 98%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 86%, rgba(0,0,0,0.99) 88%, rgba(0,0,0,0.95) 90%, rgba(0,0,0,0.87) 92%, rgba(0,0,0,0.74) 94%, rgba(0,0,0,0.55) 96%, rgba(0,0,0,0.31) 98%, transparent 100%);
+}
+
+.page-phone-masthead.is-pinned::before {
+  top: -12px;
+}
+
+.page-phone-masthead .hero-phone-control-row {
+  position: relative;
+  z-index: 1;
+}
+
+.tablet-layout .page-phone-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 180;
+}
+
+.home-page .page-phone-masthead,
+.tablet-layout.home-page .page-phone-masthead {
+  --masthead-glass-color: rgba(8,8,8,0.84);
+  background: transparent;
+}
+
+.tablet-layout .page-phone-masthead {
+  background: transparent;
+}
 .phone-landscape.home-page .hero-content {
   height: auto;
   padding: 84px var(--tablet-hero-inset) 110px;
@@ -6061,12 +6126,12 @@ body .presenter-bubble.is-footer-visible.is-tab-slinging-away {
     right: 0;
     top: 0;
     bottom: 0;
-    width: min(92vw, 2347px);
+    width: min(100vw, 2550px);
     height: auto;
     aspect-ratio: auto;
     transform: none;
   }
-  .home-page .hero-img { object-position: center center; }
+  .home-page .hero-img { object-position: 68% center; }
 
   .home-page .hero-now-playing {
     bottom: clamp(5rem, 6svh, 7rem);
@@ -6100,4 +6165,9 @@ body .presenter-bubble.is-footer-visible.is-tab-slinging-away {
   .home-page .hero > .hero-discovery-control #heroAboutLink::after {
     font-size: 1.6rem;
   }
+}
+
+/* Tune the wide-screen hero crop visually for each desktop viewport. */
+@media (min-width: 1366px) and (max-width: 1919px) {
+  .home-page .hero-img { object-position: 80% center; }
 }

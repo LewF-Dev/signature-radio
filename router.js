@@ -154,7 +154,7 @@
     document.body.classList.remove('mobile-nav-open');
 
     if (window.SRUK) {
-      if (typeof window.SRUK.cleanupHeroRain     === 'function') window.SRUK.cleanupHeroRain();
+      if (typeof window.SRUK.cleanupHeroEffect  === 'function') window.SRUK.cleanupHeroEffect();
       if (typeof window.SRUK.cleanupHeroImageTransition === 'function') window.SRUK.cleanupHeroImageTransition();
       if (typeof window.SRUK.cleanupVideo        === 'function') window.SRUK.cleanupVideo();
       if (typeof window.SRUK.cleanupSlideshow    === 'function') window.SRUK.cleanupSlideshow();
@@ -204,7 +204,7 @@
 
     // Page-specific
     if (page === 'index.html' || page === '') {
-      if (typeof window.SRUK_initHeroRain === 'function') window.SRUK_initHeroRain();
+      if (typeof window.SRUK_initHeroEffect === 'function') window.SRUK_initHeroEffect();
       if (typeof window.SRUK_initHeroImageTransition === 'function') window.SRUK_initHeroImageTransition();
       if (typeof window.SRUK_initVideo === 'function') window.SRUK_initVideo();
       if (window.initMessageModal) window.initMessageModal();
