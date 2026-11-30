@@ -6171,3 +6171,31 @@ body .presenter-bubble.is-footer-visible.is-tab-slinging-away {
 @media (min-width: 1366px) and (max-width: 1919px) {
   .home-page .hero-img { object-position: 80% center; }
 }
+
+/* Laptop-width landscape screens: nudge the regular portrait crop left while
+   keeping the image flush with the hero edges. */
+@media (min-width: 1024px) and (max-width: 1100px) and (orientation: landscape) and (pointer: fine) {
+  .home-page .hero-image {
+    width: 90%;
+  }
+
+  .home-page .hero:not(.hero-seasonal-snow) .hero-img {
+    object-position: 84% center;
+    height: 94%;
+    margin-top: 6%;
+  }
+}
+
+/* Laptop L: bring the regular portrait a little farther into the frame, and
+   slightly enlarge and shift the seasonal portrait to the right. */
+@media (min-width: 1366px) and (max-width: 1919px) and (orientation: landscape) and (pointer: fine) {
+  .home-page .hero:not(.hero-seasonal-snow) .hero-img {
+    object-position: 90% center;
+  }
+
+  .home-page .hero.hero-seasonal-snow .hero-img {
+    object-position: 75% center;
+    transform: scale(1.12);
+    transform-origin: 100% center;
+  }
+}

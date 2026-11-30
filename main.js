@@ -859,7 +859,9 @@ window.SRUK_initHeroEffect = function initHeroEffect() {
   let dateCheckTimer = 0;
   function syncEffect() {
     const nextEffect = getSelectedEffect();
+    const hero = document.getElementById('siteHero');
     const heroImage = document.querySelector('#siteHero .hero-img');
+    hero?.classList.toggle('hero-seasonal-snow', nextEffect === 'snow');
     const hatPreview = new URLSearchParams(window.location.search).get('preview');
     const holidayImage = hatPreview === 'hat-v3'
       ? 'Signature-radio-custom-hero-2-christmas-v3.jpg'
