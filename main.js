@@ -831,7 +831,13 @@ window.SRUK_initHeroEffect = function initHeroEffect() {
   const params = new URLSearchParams(window.location.search);
   const isLocalPreview = window.location.hostname === 'localhost' ||
     window.location.hostname === '127.0.0.1';
-  const forcedEffect = isLocalPreview ? params.get('hero-effect') : null;
+  const clientChristmasPreviewToken = '631bc910d7585b176a5192c602e17f6b091f1ea1db27408725c65055f1be0eff';
+  const clientChristmasPreviewExpiresAt = Date.parse('2026-12-27T00:00:00Z');
+  const isClientChristmasPreview = params.get('christmas-preview') === clientChristmasPreviewToken &&
+    Date.now() < clientChristmasPreviewExpiresAt;
+  const forcedEffect = isLocalPreview
+    ? params.get('hero-effect')
+    : isClientChristmasPreview ? 'snow' : null;
   const testDate = isLocalPreview ? params.get('hero-effect-date') : null;
   function getSelectedEffect() {
     if (forcedEffect === 'snow' || forcedEffect === 'rain') return forcedEffect;
