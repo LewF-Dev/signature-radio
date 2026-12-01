@@ -578,9 +578,7 @@ window.SRUK_initHeroSnow = function initHeroSnow() {
   function makeFlake() {
     const depthRoll = Math.random();
     const depth = depthRoll < 0.42 ? 0 : depthRoll < 0.78 ? 1 : 2;
-    const shapeRoll = Math.random();
-    const roundShapeChance = depth === 0 ? 0.72 : depth === 1 ? 0.5 : 0.4;
-    const shape = shapeRoll < roundShapeChance ? 'round' : shapeRoll < roundShapeChance + 0.3 ? 'branch' : 'irregular';
+    const shape = Math.random() < 0.34 ? 'branch' : 'irregular';
     const radius = depth === 0
       ? 0.5 + Math.random() * 0.85
       : depth === 1
@@ -662,14 +660,6 @@ window.SRUK_initHeroSnow = function initHeroSnow() {
     const opacity = [0.13, 0.24, 0.4][flake.depth];
     const color = 'rgba(236, 243, 250, ' + opacity + ')';
     const radius = flake.radius;
-    if (flake.shape === 'round') {
-      context.beginPath();
-      context.arc(flake.x, flake.y, radius, 0, Math.PI * 2);
-      context.fillStyle = color;
-      context.fill();
-      return;
-    }
-
     context.save();
     context.translate(flake.x, flake.y);
     context.rotate(flake.rotation);
