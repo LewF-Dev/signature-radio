@@ -424,6 +424,13 @@ body:not(.home-page) #siteHero { display: none; }
 }
 
 @media (min-width: 768px) and (max-width: 1024px) {
+  .home-page .hero-with-featured-event .hero-now-playing {
+    inset: 0;
+    width: auto;
+    height: 100%;
+    pointer-events: none;
+  }
+
   .broadcasting-hours {
     line-height: 1;
   }
@@ -1272,6 +1279,33 @@ body:not(.home-page) #siteHero { display: none; }
 
   .nav-links {
     order: 4;
+  }
+}
+
+@media (max-width: 767px) and (orientation: landscape) {
+  .home-page .hero-with-featured-event .hero-now-playing {
+    inset: 0;
+    width: auto;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle,
+  .home-page .hero-with-featured-event .hero-playing-content {
+    top: 47%;
+    left: 46%;
+    width: 46%;
+    align-self: auto;
+    justify-self: auto;
+  }
+
+  .home-page .hero-with-featured-event .hero-waveform {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    width: min(78vw, 560px);
+    height: 21px;
+    transform: translateX(-50%);
   }
 }
 
@@ -3522,10 +3556,202 @@ body .presenter-bubble.is-footer-visible.is-tab-slinging-away {
 
 /* ── Homepage spacing and content hierarchy ───────── */
 .home-page .announcement {
+  position: relative;
   padding-block: clamp(1.8rem, 3.4vw, 2.8rem);
   margin-top: 0;
   border-top: 0;
   border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.home-page .featured-event {
+  padding-block: clamp(1.25rem, 3vw, 2.25rem);
+  scroll-margin-top: 7rem;
+}
+
+.home-page .featured-event-card {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 4px solid var(--red);
+  background: linear-gradient(115deg, #161616, #090909 72%);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+}
+
+.home-page .featured-event-artwork {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+.home-page .featured-event-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.home-page .featured-event-kicker {
+  margin: 0 0 0.55rem;
+  color: #d3a51e;
+  font: 700 0.88rem/1.2 var(--font-cond);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.home-page .featured-event-copy h2 {
+  margin: 0;
+  color: #fff;
+  font: 800 clamp(2rem, 4vw, 3.6rem)/0.98 var(--font-cond);
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.home-page .featured-event-tour {
+  margin: 0.55rem 0 0;
+  color: #eee;
+  font: 600 clamp(1.05rem, 1.8vw, 1.4rem)/1.25 var(--font-cond);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.home-page .featured-event-guests {
+  margin: 0.65rem 0 1rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.home-page .featured-event-guests strong {
+  color: #f0ce6a;
+}
+
+.home-page .featured-event-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  margin: 0;
+}
+
+.home-page .featured-event-details div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.home-page .featured-event-details dt {
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 0.72rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.home-page .featured-event-details dd {
+  margin: 0;
+  color: #fff;
+  font-weight: 600;
+}
+
+.home-page .featured-event-ticket {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 1.2rem;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .home-page .featured-event-card {
+    grid-template-columns: minmax(105px, 0.72fr) minmax(0, 1.28fr);
+    gap: 0.9rem;
+    padding: 0.85rem;
+  }
+
+  .home-page .featured-event-kicker {
+    margin-bottom: 0.35rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  .home-page .featured-event-copy h2 {
+    font-size: clamp(1.35rem, 6vw, 2rem);
+    line-height: 1;
+  }
+
+  .home-page .featured-event-tour {
+    margin-top: 0.4rem;
+    font-size: clamp(0.9rem, 3.8vw, 1.1rem);
+  }
+
+  .home-page .featured-event-guests {
+    margin: 0.45rem 0 0.65rem;
+    font-size: 0.88rem;
+    line-height: 1.3;
+  }
+
+  .home-page .featured-event-details {
+    gap: 0.45rem 0.85rem;
+  }
+
+  .home-page .featured-event-details dt {
+    font-size: 0.65rem;
+  }
+
+  .home-page .featured-event-details dd {
+    font-size: 0.82rem;
+    line-height: 1.2;
+  }
+
+  .home-page .featured-event-ticket {
+    width: 100%;
+    min-height: 42px;
+    margin-top: 0.8rem;
+    padding-inline: 0.6rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* A softly mounded, shaded snow bank gradually settles over the panel edge. */
+.home-page.seasonal-snow-active .announcement-snow-cap {
+  position: absolute;
+  z-index: 1;
+  top: -7px;
+  left: calc(50% - 50vw - 8px);
+  width: calc(100vw + 16px);
+  height: 22px;
+  pointer-events: none;
+  opacity: 1;
+  transform: scaleY(0);
+  transform-origin: center 7px;
+  animation: announcement-snow-settle 12s cubic-bezier(0.16, 0.72, 0.28, 1) forwards;
+}
+
+.home-page.seasonal-snow-active .announcement-snow-cap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleY(-1);
+  clip-path: polygon(0 68%, 1% 62%, 2% 51%, 3% 38%, 4% 23%, 5% 12%, 6% 5%, 7% 1%, 9% 0, 100% 0, 100% 86.36%, 0 86.36%);
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.18)) drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes announcement-snow-settle {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page.seasonal-snow-active .announcement-snow-cap {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .home-page .announcement-title {
@@ -5550,15 +5776,14 @@ body .presenter-bubble.is-footer-visible.is-tab-slinging-away {
   .home-page .hero > .hero-discovery-control .hero-intro-toggle-label {
     display: block;
     width: max-content;
-    font-size: 0;
+    font: 600 0.95rem/1.8 var(--font-cond);
+    letter-spacing: 0.08em;
     background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
     transition: background-size 0.2s ease;
   }
 
   .home-page .hero > .hero-discovery-control .hero-intro-toggle-label::before {
-    content: "What's new";
-    font: 600 0.95rem/1.8 var(--font-cond);
-    letter-spacing: 0.08em;
+    content: none;
   }
 
   .home-page .hero > .hero-discovery-control #heroAboutLink::after {
@@ -5947,7 +6172,7 @@ body .presenter-bubble.is-footer-visible.is-tab-slinging-away {
 .phone-landscape .hero-phone-logo-slot { width: 180px; }
 .phone-landscape .hero-phone-logo-slot .hero-logo-frame { position: static; transform: none; }
 .phone-landscape .hero-phone-player-slot .player-btn { padding: 0 16px; font-size: .78rem; }
-.phone-landscape.home-page .hero {
+.tablet-layout.phone-landscape.home-page .hero {
   --desktop-hero-min-height: max(310px, calc(100svh - 40px));
   --tablet-hero-inset: max(28px, env(safe-area-inset-left));
   height: auto;
@@ -6003,7 +6228,7 @@ body .presenter-bubble.is-footer-visible.is-tab-slinging-away {
 .tablet-layout .page-phone-masthead {
   background: transparent;
 }
-.phone-landscape.home-page .hero-content {
+.tablet-layout.phone-landscape.home-page .hero-content {
   height: auto;
   padding: 84px var(--tablet-hero-inset) 110px;
 }
@@ -6198,4 +6423,2153 @@ body .presenter-bubble.is-footer-visible.is-tab-slinging-away {
     transform: scale(1.12);
     transform-origin: 100% center;
   }
+}
+
+/* Campaign hero composition: keep the campaign event and restore the compact
+   player/visualiser in the open space above it. Playback state remains driven
+   by the original player logic. */
+.home-page .hero-with-featured-event #heroAboutLink {
+  display: none !important;
+}
+
+.home-page .hero-with-featured-event > .featured-event--hero {
+  position: absolute;
+  z-index: 6;
+  right: auto;
+  bottom: clamp(20px, 4vh, 48px);
+  left: clamp(20px, 6.4vw, 102px);
+  width: fit-content;
+  max-width: min(56%, 860px);
+  margin: 0;
+  padding: 0;
+  scroll-margin-top: 7rem;
+  pointer-events: auto;
+}
+
+.home-page .hero-with-featured-event > .featured-event--hero > .container {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.home-page .hero-with-featured-event .featured-event-card {
+  width: fit-content;
+  max-width: 100%;
+  grid-template-columns: clamp(150px, 16.7vw, 210px) minmax(0, max-content);
+  gap: clamp(0.75rem, 1.35vw, 1.1rem);
+  padding: clamp(0.65rem, 1vw, 0.95rem);
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.07);
+  border-left: 2px solid rgba(255, 0, 0, 0.42);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.home-page .hero-with-featured-event .featured-event-artwork {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+  align-self: center;
+}
+
+.home-page .hero-with-featured-event .featured-event-kicker { margin-bottom: 0.35rem; }
+.home-page .hero-with-featured-event .featured-event-copy h2 { font-size: clamp(1.45rem, 2.25vw, 2.2rem); }
+.home-page .hero-with-featured-event .featured-event-tour { margin-top: 0.25rem; font-size: clamp(0.86rem, 1.2vw, 1.08rem); }
+.home-page .hero-with-featured-event .featured-event-guests { margin: 0.35rem 0 0.5rem; }
+.home-page .hero-with-featured-event .featured-event-details { gap: 0.35rem 0.8rem; }
+.home-page .hero-with-featured-event .featured-event-ticket { min-height: 36px; margin-top: 0.55rem; }
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event > .featured-event--hero {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    width: auto;
+  }
+
+  .home-page .hero-with-featured-event .featured-event-card {
+    grid-template-columns: clamp(82px, 25vw, 112px) minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.6rem;
+  }
+
+  .home-page .hero-with-featured-event .featured-event-kicker { margin-bottom: 0.2rem; font-size: 0.62rem; }
+  .home-page .hero-with-featured-event .featured-event-copy h2 { font-size: clamp(1.15rem, 5.2vw, 1.5rem); }
+  .home-page .hero-with-featured-event .featured-event-tour { margin-top: 0.2rem; font-size: clamp(0.68rem, 3.25vw, 0.88rem); }
+  .home-page .hero-with-featured-event .featured-event-guests { margin: 0.25rem 0 0.35rem; font-size: 0.72rem; }
+  .home-page .hero-with-featured-event .featured-event-details { gap: 0.2rem 0.55rem; }
+  .home-page .hero-with-featured-event .featured-event-details dt { font-size: 0.56rem; }
+  .home-page .hero-with-featured-event .featured-event-details dd { font-size: 0.68rem; line-height: 1.15; }
+  .home-page .hero-with-featured-event .featured-event-ticket { width: max-content; min-height: 34px; margin-top: 0.45rem; padding: 0.45rem 0.75rem; font-size: 0.68rem; }
+}
+
+@media (max-width: 360px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event .featured-event-card { grid-template-columns: 76px minmax(0, 1fr); gap: 0.5rem; }
+  .home-page .hero-with-featured-event .featured-event-copy h2 { font-size: 1.08rem; }
+  .home-page .hero-with-featured-event .featured-event-guests { font-size: 0.66rem; }
+  .home-page .hero-with-featured-event .featured-event-details { gap: 0.15rem 0.4rem; }
+  .home-page .hero-with-featured-event .featured-event-details dd { font-size: 0.62rem; }
+}
+
+@media (max-width: 1024px) and (orientation: landscape) {
+  .home-page .hero-with-featured-event > .featured-event--hero {
+    bottom: 12px;
+    left: clamp(16px, 4vw, 40px);
+    width: fit-content;
+    max-width: min(60%, 620px);
+  }
+
+  .home-page .hero-with-featured-event .featured-event-card {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.6rem;
+  }
+
+  .home-page .hero-with-featured-event .featured-event-kicker { margin-bottom: 0.15rem; font-size: 0.62rem; }
+  .home-page .hero-with-featured-event .featured-event-copy h2 { font-size: 1.45rem; }
+  .home-page .hero-with-featured-event .featured-event-tour { margin-top: 0.15rem; font-size: 0.78rem; }
+  .home-page .hero-with-featured-event .featured-event-guests { margin: 0.2rem 0 0.35rem; font-size: 0.72rem; }
+  .home-page .hero-with-featured-event .featured-event-details { gap: 0.15rem 0.7rem; }
+  .home-page .hero-with-featured-event .featured-event-details dt { font-size: 0.55rem; }
+  .home-page .hero-with-featured-event .featured-event-details dd { font-size: 0.68rem; }
+  .home-page .hero-with-featured-event .featured-event-ticket { min-height: 32px; margin-top: 0.35rem; padding: 0.4rem 0.7rem; font-size: 0.68rem; }
+}
+
+/* Keep the event feature's composition consistent across computer displays.
+   Fine-pointer detection avoids applying this desktop layout to touch tablets. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .home-page .hero-with-featured-event > .featured-event--hero {
+    container-type: inline-size;
+    left: 6.4%;
+    bottom: 4%;
+    width: 46%;
+    max-width: none;
+  }
+
+  .home-page .hero-with-featured-event > .featured-event--hero > .container {
+    width: 100%;
+    max-width: none;
+  }
+
+  .home-page .hero-with-featured-event .featured-event-card {
+    width: 100%;
+    max-width: none;
+    grid-template-columns: 31.8cqw minmax(0, 1fr);
+    align-items: stretch;
+    gap: 2.58cqw;
+    padding: 1.82cqw;
+    border-left-width: 0.3cqw;
+    box-shadow: 0 1.2cqw 3.3cqw rgba(0, 0, 0, 0.16);
+  }
+
+  .home-page .hero-with-featured-event .featured-event-artwork {
+    align-self: stretch;
+    height: auto;
+    aspect-ratio: 1;
+    box-shadow: 0 1.5cqw 4.2cqw rgba(0, 0, 0, 0.38);
+  }
+
+  .home-page .hero-with-featured-event .featured-event-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .home-page .hero-with-featured-event .featured-event-kicker {
+    margin-bottom: 0.85cqw;
+    font-size: 2.12cqw;
+    letter-spacing: 0.384cqw;
+  }
+  .home-page .hero-with-featured-event .featured-event-copy h2 { font-size: 4.24cqw; }
+  .home-page .hero-with-featured-event .featured-event-tour { margin-top: 0.606cqw; font-size: 2.58cqw; }
+  .home-page .hero-with-featured-event .featured-event-guests { margin: 0.85cqw 0 1.212cqw; font-size: 2.42cqw; }
+  .home-page .hero-with-featured-event .featured-event-details { gap: 0.85cqw 1.33cqw; }
+  .home-page .hero-with-featured-event .featured-event-details dt { font-size: 1.745cqw; }
+  .home-page .hero-with-featured-event .featured-event-details dd { font-size: 2.42cqw; }
+  .home-page .hero-with-featured-event .featured-event-ticket {
+    min-height: 5.45cqw;
+    margin-top: auto;
+    padding: 1.45cqw 3.03cqw;
+    font-size: 2.06cqw;
+  }
+}
+
+/* Floating event callout: keep the flyer prominent, with ticketing as the
+   primary action and full event/map details available on demand. */
+.home-page .hero-with-featured-event > .featured-event--hero {
+  container-type: inline-size;
+  right: auto;
+  bottom: 4%;
+  left: clamp(20px, 6.4vw, 102px);
+  width: 46%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: auto;
+}
+
+.home-page .hero-with-featured-event > .featured-event--hero > .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-page .hero-with-featured-event .featured-event-feature {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  align-items: center;
+  gap: 4.2%;
+  width: 100%;
+}
+
+.home-page .hero-with-featured-event .featured-event-artwork {
+  display: block;
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1.2cqw 3cqw rgba(0, 0, 0, 0.42);
+}
+
+.home-page .hero-with-featured-event .featured-event-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.home-page .hero-with-featured-event .featured-event-copy {
+  display: block;
+  min-width: 0;
+}
+
+.home-page .hero-with-featured-event .featured-event-kicker {
+  margin: 0 0 0.65cqw;
+  color: #f0c840;
+  font: 700 clamp(0.7rem, 1.5cqw, 1.1rem)/1.2 var(--font-cond);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.home-page .hero-with-featured-event .featured-event-copy h2 {
+  margin: 0;
+  font: 800 clamp(1.8rem, 6.5cqw, 4.4rem)/0.98 var(--font-cond);
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.home-page .hero-with-featured-event .featured-event-booking-link {
+  color: #fff;
+  text-decoration: none;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+}
+
+.home-page .hero-with-featured-event .featured-event-booking-link:hover,
+.home-page .hero-with-featured-event .featured-event-booking-link:focus-visible {
+  color: #f0c840;
+}
+
+.home-page .hero-with-featured-event .featured-event-booking-link span {
+  color: #f0c840;
+  white-space: nowrap;
+}
+
+.home-page .hero-with-featured-event .featured-event-tour {
+  margin: 0.7cqw 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font: 600 clamp(0.78rem, 1.65cqw, 1.25rem)/1.25 var(--font-cond);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.home-page .hero-with-featured-event .featured-event-details-trigger {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 36px;
+  margin-top: clamp(0.65rem, 1.5cqw, 1.1rem);
+  padding: 0.55em 0.9em;
+  color: rgba(255, 255, 255, 0.88);
+  font: 700 clamp(0.72rem, 1.2cqw, 0.95rem)/1.1 var(--font-cond);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(10, 10, 10, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.home-page .hero-with-featured-event .featured-event-details-trigger:hover,
+.home-page .hero-with-featured-event .featured-event-details-trigger:focus-visible {
+  color: #fff;
+  border-color: #f0c840;
+  outline: none;
+}
+
+.home-page .featured-event-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(760px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: min(88vh, 820px);
+  max-height: min(88dvh, 820px);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  color: #fff;
+  background: rgba(12, 12, 12, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 3px solid var(--red);
+  border-radius: 14px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.98);
+  transition: opacity 320ms ease, transform 320ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.home-page .featured-event-dialog::backdrop {
+  background: rgba(0, 0, 0, 0);
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition: background-color 320ms ease, -webkit-backdrop-filter 320ms ease, backdrop-filter 320ms ease;
+}
+
+.home-page .featured-event-dialog.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.home-page .featured-event-dialog.is-visible::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.home-page .featured-event-dialog-inner { padding: clamp(1.1rem, 3vw, 2rem); }
+
+.home-page .featured-event-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.home-page .featured-event-dialog-header .featured-event-kicker { margin: 0 0 0.35rem; }
+.home-page .featured-event-dialog-header h2 {
+  margin: 0;
+  font: 800 clamp(1.7rem, 4vw, 2.7rem)/1 var(--font-cond);
+  text-transform: uppercase;
+}
+
+.home-page .featured-event-dialog-close {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  font: 400 2rem/1 Arial, sans-serif;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.home-page .featured-event-dialog-tour {
+  margin: 0.9rem 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font: 600 1.05rem/1.3 var(--font-cond);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.home-page .featured-event-dialog .featured-event-guests { margin: 0.55rem 0 1rem; }
+.home-page .featured-event-dialog .featured-event-details { display: flex; flex-wrap: wrap; gap: 0.8rem 1.5rem; margin: 0 0 1rem; }
+.home-page .featured-event-dialog .featured-event-details div { display: grid; gap: 0.15rem; }
+.home-page .featured-event-dialog .featured-event-details dt { color: rgba(255, 255, 255, 0.56); font-size: 0.72rem; letter-spacing: 0.13em; text-transform: uppercase; }
+.home-page .featured-event-dialog .featured-event-details dd { margin: 0; color: #fff; font-weight: 600; }
+
+.home-page .featured-event-map-wrap {
+  width: 100%;
+  height: clamp(210px, 34vh, 320px);
+  overflow: hidden;
+  background: #1b1b1b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+}
+
+.home-page .featured-event-map { width: 100%; height: 100%; border: 0; }
+.home-page .featured-event-dialog-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.9rem 1.2rem; margin-top: 1rem; }
+.home-page .featured-event-dialog .featured-event-ticket { margin: 0; }
+.home-page .featured-event-map-link { color: #f0c840; font-weight: 700; text-decoration: none; }
+.home-page .featured-event-map-link:hover,
+.home-page .featured-event-map-link:focus-visible { color: #fff; text-decoration: underline; }
+
+@media (max-width: 1024px) and (orientation: landscape) {
+  .home-page .hero-with-featured-event > .featured-event--hero {
+    bottom: 4%;
+    left: clamp(16px, 4vw, 40px);
+    width: min(62%, 720px);
+  }
+
+  .home-page .hero-with-featured-event .featured-event-feature { grid-template-columns: 25% minmax(0, 1fr); gap: 4%; }
+  .home-page .hero-with-featured-event .featured-event-copy h2 { font-size: clamp(1.6rem, 6.5cqw, 3rem); }
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event > .featured-event--hero {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    width: auto;
+  }
+
+  .home-page .hero-with-featured-event .featured-event-feature {
+    grid-template-columns: clamp(84px, 23vw, 128px) minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+
+  .home-page .hero-with-featured-event .featured-event-kicker { margin-bottom: 0.3rem; font-size: 0.62rem; letter-spacing: 0.08em; }
+  .home-page .hero-with-featured-event .featured-event-copy h2 { font-size: clamp(1.25rem, 6vw, 2rem); }
+  .home-page .hero-with-featured-event .featured-event-tour { margin-top: 0.35rem; font-size: clamp(0.65rem, 3vw, 0.9rem); }
+  .home-page .hero-with-featured-event .featured-event-details-trigger { min-height: 32px; margin-top: 0.55rem; padding: 0.45em 0.75em; font-size: 0.65rem; }
+  .home-page .featured-event-dialog-inner { padding: 1rem; }
+  .home-page .featured-event-dialog .featured-event-details { gap: 0.6rem 1rem; }
+  .home-page .featured-event-dialog .featured-event-details dd { font-size: 0.9rem; }
+  .home-page .featured-event-map-wrap { height: 220px; }
+}
+
+@media (max-width: 360px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event .featured-event-feature { grid-template-columns: 76px minmax(0, 1fr); gap: 0.55rem; }
+  .home-page .hero-with-featured-event .featured-event-copy h2 { font-size: 1.18rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .featured-event-dialog,
+  .home-page .featured-event-dialog::backdrop {
+    transition-duration: 1ms;
+  }
+}
+
+/* Compact campaign player: retain the original idle, loading, playing and
+   paused states while fitting the display into the clear area above the flyer. */
+.home-page .hero-with-featured-event .hero-now-playing {
+  position: absolute;
+  z-index: 5;
+  right: auto;
+  bottom: calc(4% + clamp(150px, 12vw, 330px) + 1.25rem);
+  left: clamp(20px, 6.4vw, 102px);
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+  width: min(44%, 650px);
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.home-page .hero-with-featured-event .hero-artist-idle,
+.home-page .hero-with-featured-event .hero-playing-content {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.home-page .hero-with-featured-event .hero-artist-idle {
+  gap: 0.18rem;
+  margin: 0;
+  transform: translateX(0);
+}
+
+.home-page .hero-with-featured-event .hero-artist-idle-statement {
+  gap: 0.12em;
+  font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+  line-height: 1;
+}
+
+.home-page .hero-with-featured-event .hero-artist-idle-name {
+  font-size: clamp(0.95rem, 1.45vw, 1.25rem);
+}
+
+.home-page .hero-with-featured-event .hero-playing-content {
+  gap: 0.35rem;
+  transform: translateX(2%);
+}
+
+.home-page .hero-with-featured-event .hero-now-playing-meta .player-label {
+  gap: 0.4rem;
+  margin-bottom: 0.15rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+}
+
+.home-page .hero-with-featured-event .hero-now-playing-meta .player-track {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: clamp(0.95rem, 1.55vw, 1.3rem);
+  line-height: 1.12;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.home-page .hero-with-featured-event .hero-waveform {
+  height: clamp(24px, 3.2vh, 36px);
+  opacity: 0.58;
+  visibility: visible;
+  transition: opacity 0.28s ease, visibility 0s;
+}
+
+@media (max-width: 1024px) and (orientation: landscape) {
+  .home-page .hero-with-featured-event .hero-now-playing {
+    bottom: calc(4% + clamp(100px, 22vw, 170px) + 1rem);
+    left: clamp(16px, 4vw, 40px);
+    width: min(55%, 620px);
+  }
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event .hero-now-playing {
+    right: 12px;
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + clamp(84px, 23vw, 128px) + 1.5rem);
+    left: 12px;
+    width: auto;
+    gap: 0.25rem;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle-statement { font-size: 1.15rem; }
+  .home-page .hero-with-featured-event .hero-artist-idle-name { font-size: 1rem; }
+  .home-page .hero-with-featured-event .hero-now-playing-meta .player-label { font-size: 0.6rem; }
+  .home-page .hero-with-featured-event .hero-now-playing-meta .player-track { font-size: 1.02rem; }
+  .home-page .hero-with-featured-event .hero-waveform { height: 25px; }
+}
+
+@media (max-width: 360px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event .hero-now-playing {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 76px + 1.25rem);
+  }
+}
+
+/* Recompose the full desktop brand group for the event campaign: the player
+   takes the former broadcast label position, its waveform underlines the logo
+   group, and the broadcast message anchors the lower-right corner. */
+.home-page .hero-with-featured-event .hero-broadcasting {
+  position: absolute;
+  z-index: 6;
+  right: clamp(14px, 4vw, 42px);
+  bottom: calc(4% + clamp(100px, 22vw, 170px) + 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin: 0;
+  transform: none;
+  text-align: right;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.home-page .hero-with-featured-event .hero-broadcasting .broadcasting-label {
+  display: block;
+}
+
+.home-page .hero-with-featured-event .hero-broadcasting .broadcasting-hours {
+  display: block;
+}
+
+.home-page .hero-with-featured-event .hero-now-playing {
+  display: block !important;
+}
+
+.home-page .hero-with-featured-event .hero-artist-idle,
+.home-page .hero-with-featured-event .hero-playing-content {
+  position: absolute;
+  top: 46%;
+  left: 46%;
+  width: min(42%, 440px);
+  align-self: auto;
+  justify-self: auto;
+}
+
+@media (min-width: 1025px) {
+  .home-page .hero-with-featured-event .hero-broadcasting {
+    position: absolute;
+    z-index: 6;
+    right: clamp(28px, 6.4vw, 102px);
+    bottom: clamp(42px, 7.5vh, 82px);
+    display: flex;
+    align-items: flex-end;
+    margin: 0;
+    transform: none;
+    text-align: right;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  }
+
+  .home-page .hero-with-featured-event .hero-now-playing {
+    inset: 0;
+    width: auto;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle,
+  .home-page .hero-with-featured-event .hero-playing-content {
+    position: absolute;
+    top: 46%;
+    left: 46.2%;
+    width: min(36%, 500px);
+    align-self: auto;
+    justify-self: auto;
+    transform: translateX(0);
+  }
+
+  .home-page .hero-with-featured-event .hero-waveform {
+    position: absolute;
+    top: 58%;
+    left: clamp(28px, 6.4vw, 102px);
+    width: min(55.5vw, 800px);
+    max-width: calc(100vw - 2 * clamp(28px, 6.4vw, 102px));
+    height: clamp(24px, 2.6vh, 34px);
+  }
+
+  .home-page .hero-with-featured-event .hero-broadcasting {
+    right: clamp(28px, 6.4vw, 102px);
+    bottom: clamp(42px, 7.5vh, 82px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .home-page .hero-with-featured-event .hero-now-playing {
+    inset: 0;
+    width: auto;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle,
+  .home-page .hero-with-featured-event .hero-playing-content {
+    top: 44%;
+    left: 60%;
+    width: min(27%, 340px);
+  }
+
+  .home-page .hero-with-featured-event .hero-waveform {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    width: min(78vw, 620px);
+    height: 26px;
+    transform: translateX(-50%);
+  }
+
+  .home-page .hero-with-featured-event .hero-broadcasting {
+    right: clamp(16px, 4vw, 40px);
+    bottom: calc(4% + clamp(100px, 22vw, 170px) + 2rem);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event .hero-artist-idle,
+  .home-page .hero-with-featured-event .hero-playing-content {
+    top: 56%;
+    left: 7%;
+    width: min(52%, 400px);
+  }
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event .hero-now-playing {
+    inset: 0;
+    width: auto;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle,
+  .home-page .hero-with-featured-event .hero-playing-content {
+    top: 55%;
+    left: 6%;
+    width: 48%;
+    align-self: auto;
+    justify-self: auto;
+  }
+
+  .home-page .hero-with-featured-event .hero-waveform {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    width: min(86vw, 540px);
+    height: 24px;
+    transform: translateX(-50%);
+  }
+
+  .home-page .hero-with-featured-event .hero-broadcasting {
+    right: 12px;
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + clamp(84px, 23vw, 128px) + 3.25rem);
+  }
+
+  .home-page .hero-with-featured-event .hero-broadcasting .broadcasting-label { font-size: 0.55rem; }
+  .home-page .hero-with-featured-event .hero-broadcasting .broadcasting-hours { font-size: 0.95rem; }
+}
+
+@media (max-width: 1024px) {
+  .home-page .hero-with-featured-event .hero-waveform span:nth-child(n + 49) {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) and (orientation: landscape) {
+  .home-page .hero-with-featured-event .hero-now-playing {
+    inset: 0;
+    width: auto;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle,
+  .home-page .hero-with-featured-event .hero-playing-content {
+    top: 47%;
+    left: 46%;
+    width: 46%;
+  }
+
+  .home-page .hero-with-featured-event .hero-waveform {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    width: min(78vw, 560px);
+    height: 21px;
+    transform: translateX(-50%);
+  }
+}
+
+/* Keep phone widths on the previous compact player layout until the separate
+   phone-specific composition is designed. */
+@media (max-width: 767px) {
+  .home-page .hero-with-featured-event .hero-broadcasting { display: none !important; }
+  .home-page .hero-with-featured-event .hero-now-playing {
+    position: absolute; top: auto; right: 12px;
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + clamp(84px, 23vw, 128px) + 1.5rem);
+    left: 12px; display: grid !important; grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem; width: auto; height: auto; pointer-events: none;
+  }
+  .home-page .hero-with-featured-event .hero-artist-idle,
+  .home-page .hero-with-featured-event .hero-playing-content {
+    position: static; top: auto; left: auto; width: auto; grid-area: 1 / 1;
+    align-self: end; justify-self: stretch;
+  }
+  .home-page .hero-with-featured-event .hero-waveform {
+    position: static; top: auto; left: auto; grid-area: 2 / 1;
+    width: 100%; height: 25px; transform: none;
+  }
+}
+
+/* Laptop preset: keep the slogan as a visual headline, but remove its
+   expandable controls and panel. Use the left column for the remaining hero
+   content while touch tablets keep their separate composition. */
+@media (min-width: 900px) and (max-width: 1100px) and (min-aspect-ratio: 4 / 3) and (hover: hover) and (pointer: fine) {
+  .home-page .hero-with-featured-event .hero-intro {
+    position: absolute;
+    top: 24%;
+    left: 6%;
+    z-index: 5;
+    display: block !important;
+    width: min(56%, 560px);
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-landscape-title {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+    font-size: clamp(2.65rem, 5.9vw, 3.85rem);
+    line-height: 0.94;
+  }
+
+  .home-page .hero-with-featured-event .hero-title-last-line {
+    position: static;
+  }
+
+  .home-page .hero-with-featured-event .hero-discovery-control,
+  .home-page .hero-with-featured-event .hero-intro-panel,
+  .home-page .hero-with-featured-event .hero-now-playing-space {
+    display: none !important;
+  }
+
+  .home-page .hero-with-featured-event .hero-now-playing {
+    inset: 0;
+    width: auto;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle,
+  .home-page .hero-with-featured-event .hero-playing-content {
+    top: auto;
+    right: 6%;
+    bottom: clamp(34px, 7vh, 56px);
+    left: auto;
+    width: min(30%, 300px);
+    text-align: right;
+    transform: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle-statement {
+    font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle-name {
+    font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  }
+
+  .home-page .hero-with-featured-event .hero-waveform {
+    top: 41%;
+    left: 6%;
+    width: min(38vw, 400px);
+    height: 26px;
+    transform: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-broadcasting {
+    display: none !important;
+  }
+}
+
+/* Keep the 4K campaign visualiser centered under the full brand block. Its
+   top follows the responsive logo and partner row instead of the hero height. */
+@media (min-width: 1920px) {
+  .home-page .hero-with-featured-event .hero-waveform {
+    top: calc(
+      clamp(3rem, 5vw, 9rem) +
+      clamp(24px, 1.7vw, 40px) +
+      clamp(250px, 12.22vw, 367px) +
+      clamp(0.8rem, 1vw, 1.1rem) +
+      clamp(52px, 3vw, 72px) +
+      clamp(1.25rem, 1.5vw, 2rem)
+    );
+    left: calc(clamp(3rem, 5vw, 9rem) - clamp(20px, 2.13vw, 35px));
+    width: clamp(900px, 44vw, 1320px);
+    max-width: calc(100% - clamp(3rem, 5vw, 9rem));
+  }
+}
+
+/* Desktop campaign layout: keep broadcast information beside the partner
+   badges under the logo, and place the artist/track state in the lower-right. */
+@media (min-width: 1025px) {
+  .home-page .hero-with-featured-event .hero-broadcasting {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    display: flex !important;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.35rem;
+    margin: 0 0 0 auto;
+    transform: translateY(-3px);
+    text-align: left;
+    text-shadow: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-now-playing {
+    inset: 0;
+    width: auto;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle,
+  .home-page .hero-with-featured-event .hero-playing-content {
+    top: auto;
+    right: clamp(12px, 3.4vw, 54px);
+    bottom: clamp(34px, 7vh, 56px);
+    left: auto;
+    width: min(30%, 300px);
+    text-align: right;
+    transform: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle {
+    justify-items: stretch;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle-statement {
+    width: 100%;
+    justify-self: stretch;
+    text-align: right;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1100px) and (min-aspect-ratio: 4 / 3) and (hover: hover) and (pointer: fine) {
+  .home-page .hero-with-featured-event .hero-broadcasting {
+    position: static;
+    inset: auto;
+    display: flex !important;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.35rem;
+    margin: 0 0 0 auto;
+    transform: translateY(-3px);
+    text-align: left;
+    text-shadow: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-now-playing {
+    inset: 0;
+    width: auto;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle,
+  .home-page .hero-with-featured-event .hero-playing-content {
+    top: auto;
+    right: clamp(12px, 3.4vw, 36px);
+    bottom: clamp(34px, 7vh, 56px);
+    left: auto;
+    width: min(30%, 300px);
+    text-align: right;
+    transform: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle {
+    justify-items: stretch;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle-statement {
+    width: 100%;
+    justify-self: stretch;
+    text-align: right;
+  }
+}
+
+/* Tablet campaign composition: the masthead remains the primary logo, with
+   partner badges and broadcast hours grouped beneath it. The waveform follows
+   that row, while the ticket card and artist callout use separate corners. */
+.tablet-layout.home-page .hero-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  justify-content: flex-start;
+}
+
+.tablet-layout.home-page .hero-inner,
+.tablet-layout.home-page .hero-brand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tablet-layout.home-page .hero-brand > .hero-logo-frame { display: none !important; }
+
+.tablet-layout.home-page .hero-brand > .listen-row {
+  position: absolute;
+  top: clamp(100px, 14vh, 150px);
+  left: var(--tablet-hero-inset);
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  width: min(calc(100% - 2 * var(--tablet-hero-inset)), 720px);
+  height: auto;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.tablet-layout.home-page .hero-brand > .listen-row .listen-modes { display: none !important; }
+
+.tablet-layout.home-page .hero-brand > .listen-row .listen-logos {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(12px, 2.2vw, 22px);
+  height: clamp(40px, 5vw, 54px);
+}
+
+.tablet-layout.home-page .hero-brand > .listen-row .alexa-badge,
+.tablet-layout.home-page .hero-brand > .listen-row .ppl-logo {
+  max-height: clamp(38px, 5vw, 52px);
+}
+
+.tablet-layout.home-page .hero-brand > .listen-row .hero-broadcasting {
+  position: static;
+  inset: auto;
+  display: flex !important;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 0 0 0 clamp(20px, 3vw, 36px);
+  transform: none;
+  text-align: left;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.tablet-layout.home-page .hero-brand > .listen-row .broadcasting-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+}
+
+.tablet-layout.home-page .hero-brand > .listen-row .broadcasting-hours {
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  letter-spacing: 0.08em;
+}
+
+.tablet-layout.home-page .hero-with-featured-event .hero-waveform {
+  position: absolute;
+  top: calc(clamp(100px, 14vh, 150px) + clamp(42px, 5vw, 54px) + 1rem);
+  left: 50%;
+  width: min(82vw, 720px);
+  height: clamp(24px, 3vh, 34px);
+  transform: translateX(-50%);
+}
+
+.tablet-layout.home-page .hero-with-featured-event .hero-artist-idle,
+.tablet-layout.home-page .hero-with-featured-event .hero-playing-content {
+  top: auto;
+  right: clamp(20px, 4vw, 40px);
+  bottom: clamp(190px, 23vw, 220px);
+  left: auto;
+  width: min(32%, 280px);
+  text-align: right;
+  transform: none;
+}
+
+.tablet-layout.home-page .hero-with-featured-event .hero-artist-idle {
+  justify-items: stretch;
+}
+
+.tablet-layout.home-page .hero-with-featured-event .hero-artist-idle-statement {
+  width: 100%;
+  justify-self: stretch;
+  text-align: right;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  .tablet-layout.home-page .hero-with-featured-event .featured-event--hero {
+    left: clamp(24px, 4vw, 40px);
+    width: min(56%, 620px);
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-landscape-title {
+    font-size: clamp(2.65rem, 5.4vw, 3.65rem);
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-waveform {
+    top: clamp(292px, 42vh, 350px);
+    left: clamp(24px, 4vw, 40px);
+    width: min(48vw, 500px);
+    transform: none;
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-artist-idle,
+  .tablet-layout.home-page .hero-with-featured-event .hero-playing-content {
+    right: clamp(20px, 4vw, 40px);
+    bottom: clamp(42px, 7vh, 56px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .tablet-layout.home-page .hero-with-featured-event .hero-intro {
+    position: absolute;
+    top: 31%;
+    left: clamp(28px, 6vw, 52px);
+    width: min(82%, 680px);
+    margin: 0;
+    transform: none;
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-landscape-title {
+    font-size: clamp(3.4rem, 8.4vw, 5.3rem);
+    line-height: 0.93;
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-waveform {
+    left: clamp(28px, 6vw, 52px);
+    width: min(44vw, 390px);
+    top: clamp(425px, 36vh, 470px);
+    transform: none;
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-artist-idle,
+  .tablet-layout.home-page .hero-with-featured-event .hero-playing-content {
+    bottom: clamp(70px, 9vh, 110px);
+  }
+}
+
+/* Phone portrait: keep the custom headline, let the visualiser underline it,
+   and place the artist callout above the compact ticket feature. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event .hero-now-playing {
+    position: absolute;
+    inset: 0;
+    display: block !important;
+    width: auto;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle,
+  .home-page .hero-with-featured-event .hero-playing-content {
+    position: absolute;
+    top: auto;
+    right: auto;
+    bottom: calc(clamp(84px, 23vw, 128px) + 2rem);
+    left: 16px;
+    width: min(42%, 190px);
+    align-self: auto;
+    justify-self: auto;
+    text-align: left;
+    transform: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle {
+    justify-items: start;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle-statement {
+    width: 100%;
+    justify-self: start;
+    font-size: clamp(1.1rem, 4.8vw, 1.35rem);
+    text-align: left;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle-name { font-size: clamp(0.95rem, 4.1vw, 1.1rem); }
+
+  .home-page .hero-with-featured-event .hero-playing-content {
+    transform: none;
+  }
+
+  .home-page .hero-with-featured-event .hero-waveform {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    width: min(88vw, 540px);
+    height: 25px;
+    transform: translateX(-50%);
+  }
+}
+
+/* Phone landscape: use the short left/right hero rhythm and keep the ticket
+   feature clear of the compact player elements and safe-area edges. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .phone-landscape.home-page .hero-brand > .listen-row { display: none !important; }
+
+  .phone-landscape.home-page .hero-with-featured-event .featured-event--hero {
+    bottom: 66px;
+  }
+
+  .phone-landscape.home-page .hero-with-featured-event .hero-intro {
+    position: absolute;
+    top: 70px;
+    right: auto;
+    bottom: auto;
+    left: max(16px, env(safe-area-inset-left));
+    width: min(52%, 440px);
+    margin: 0;
+    transform: none;
+  }
+
+  .phone-landscape.home-page .hero-with-featured-event .hero-landscape-title {
+    font-size: clamp(1.65rem, 4vw, 2.2rem);
+    line-height: 0.94;
+  }
+
+  .phone-landscape.home-page .hero-with-featured-event .hero-now-playing {
+    position: absolute;
+    inset: 0;
+    display: block !important;
+    width: auto;
+    height: 100%;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .phone-landscape.home-page .hero-with-featured-event .hero-artist-idle,
+  .phone-landscape.home-page .hero-with-featured-event .hero-playing-content {
+    top: auto;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: clamp(116px, 24vh, 150px);
+    left: auto;
+    width: min(34%, 220px);
+    text-align: right;
+    transform: none;
+  }
+
+  .phone-landscape.home-page .hero-with-featured-event .hero-artist-idle-statement { font-size: clamp(1rem, 3.2vw, 1.3rem); }
+  .phone-landscape.home-page .hero-with-featured-event .hero-artist-idle-name { font-size: clamp(0.9rem, 2.8vw, 1.1rem); }
+
+  .phone-landscape.home-page .hero-with-featured-event .hero-waveform {
+    top: 41%;
+    left: max(16px, env(safe-area-inset-left));
+    width: min(50vw, 400px);
+    height: 22px;
+    transform: none;
+  }
+}
+
+/* Laptop and smaller campaign layouts: show the partner/broadcast row after
+   the hero identity and use its broadcast cell for live track metadata. */
+@media (max-width: 1919px) {
+  .home-page .hero-with-featured-event .hero-status-slot {
+    display: grid;
+    flex: 0 1 auto;
+    align-items: center;
+    width: min(46%, 360px);
+    min-width: 0;
+    margin-left: auto;
+  }
+
+  .home-page .hero-with-featured-event .hero-status-slot > .hero-broadcasting,
+  .home-page .hero-with-featured-event .hero-status-slot > .hero-playing-content {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .home-page .hero-with-featured-event .hero-status-slot > .hero-playing-content {
+    position: static !important;
+    inset: auto !important;
+    display: grid;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(12px);
+    transition: opacity 0.35s ease, transform 0.45s ease, visibility 0s linear 0.45s;
+  }
+
+  .home-page .hero-with-featured-event .hero-status-slot > .hero-broadcasting {
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+
+  .home-page .hero-with-featured-event .hero-status-slot:has(.hero-playing-content) {
+    overflow: visible;
+  }
+
+  .home-page .hero-with-featured-event:has(.hero-now-playing.is-playing) .hero-status-slot > .hero-broadcasting,
+  .home-page .hero-with-featured-event:has(.hero-now-playing.is-connecting) .hero-status-slot > .hero-broadcasting {
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0s, 0.3s;
+  }
+
+  .home-page .hero-with-featured-event:has(.hero-now-playing.is-playing) .hero-status-slot > .hero-playing-content,
+  .home-page .hero-with-featured-event:has(.hero-now-playing.is-connecting) .hero-status-slot > .hero-playing-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    transition-delay: 0.08s, 0.08s, 0s;
+  }
+
+  /* The idle artist remains in its own lower-corner position throughout playback. */
+  .home-page .hero-with-featured-event .hero-now-playing.is-playing .hero-artist-idle,
+  .home-page .hero-with-featured-event .hero-now-playing.is-connecting .hero-artist-idle,
+  .home-page .hero-with-featured-event .hero-now-playing.is-returning .hero-artist-idle {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Tablet: the headline comes first, then the badges and broadcast/player row,
+   then its visualiser underline. */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .tablet-layout.home-page .hero-brand > .listen-row {
+    top: clamp(270px, 36vh, 320px);
+    width: min(calc(100% - 2 * var(--tablet-hero-inset)), 720px);
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-waveform {
+    top: calc(clamp(270px, 36vh, 320px) + clamp(42px, 5vw, 54px) + 12px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .tablet-layout.home-page .hero-brand > .listen-row {
+    top: calc(31% + clamp(140px, 14vh, 170px));
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-waveform {
+    top: calc(31% + clamp(140px, 14vh, 170px) + clamp(42px, 5vw, 54px) + 10px);
+  }
+}
+
+/* Phone portrait has room for a compact partner and broadcast row between the
+   slogan and the visualiser. Keep the event and WE PLAY callout below it. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event .hero-brand > .listen-row {
+    position: absolute;
+    top: max(205px, 52.5%);
+    right: 16px;
+    left: 16px;
+    z-index: 6;
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: auto;
+    height: 32px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .home-page .hero-with-featured-event .hero-brand > .listen-row .listen-modes { display: none !important; }
+  .home-page .hero-with-featured-event .hero-brand > .listen-row .listen-logos {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+    height: 28px;
+  }
+
+  .home-page .hero-with-featured-event .hero-brand > .listen-row .alexa-badge,
+  .home-page .hero-with-featured-event .hero-brand > .listen-row .ppl-logo {
+    max-height: 27px;
+  }
+
+  .home-page .hero-with-featured-event .hero-status-slot {
+    width: auto;
+    flex: 1 1 auto;
+    margin-left: auto;
+  }
+
+  .home-page .hero-with-featured-event .hero-broadcasting {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    margin: 0;
+    transform: none;
+    text-align: right;
+    text-shadow: 0 2px 10px rgba(0,0,0,.85);
+  }
+
+  .home-page .hero-with-featured-event .hero-broadcasting .broadcasting-label { font-size: 0.52rem; letter-spacing: 0.14em; }
+  .home-page .hero-with-featured-event .hero-broadcasting .broadcasting-hours { font-size: clamp(0.78rem, 3.2vw, 0.9rem); letter-spacing: 0.04em; }
+
+  .home-page .hero-with-featured-event .hero-waveform {
+    top: calc(max(205px, 52.5%) + 48px);
+    width: min(88vw, 540px);
+    height: 23px;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle {
+    bottom: calc(clamp(84px, 23vw, 128px) + 1.35rem);
+  }
+
+  .home-page .hero-with-featured-event .hero-status-slot .hero-now-playing-meta .player-label { font-size: 0.5rem; }
+  .home-page .hero-with-featured-event .hero-status-slot .hero-now-playing-meta .player-track { font-size: clamp(0.72rem, 3vw, 0.88rem); }
+}
+
+@media (max-width: 360px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event .hero-brand > .listen-row { top: 214px; }
+  .home-page .hero-with-featured-event .hero-waveform { top: 284px; }
+}
+
+/* Phone landscape is very short, so compress the row and keep its sequence
+   between the two-line headline and visualiser. */
+@media (max-width: 1024px) and (max-height: 520px) and (orientation: landscape) {
+  .tablet-layout.phone-landscape.home-page .hero {
+    --desktop-hero-min-height: calc(100svh - 40px);
+    height: calc(100svh - 40px);
+    min-height: 0;
+  }
+
+  .tablet-layout.phone-landscape.home-page .hero-content {
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .tablet-layout.phone-landscape.home-page .hero-inner,
+  .tablet-layout.phone-landscape.home-page .hero-brand { height: 100%; }
+
+  .phone-landscape.home-page .hero-brand > .listen-row {
+    top: 140px;
+    right: max(16px, env(safe-area-inset-right));
+    left: max(16px, env(safe-area-inset-left));
+    display: flex !important;
+    justify-content: flex-start;
+    gap: 8px;
+    height: 24px;
+  }
+
+  .phone-landscape.home-page .hero-brand > .listen-row .listen-logos { height: 22px; gap: 6px; }
+  .phone-landscape.home-page .hero-brand > .listen-row .alexa-badge,
+  .phone-landscape.home-page .hero-brand > .listen-row .ppl-logo { max-height: 21px; }
+  .phone-landscape.home-page .hero-with-featured-event .hero-broadcasting .broadcasting-label { font-size: 0.4rem; }
+  .phone-landscape.home-page .hero-with-featured-event .hero-broadcasting .broadcasting-hours { font-size: 0.68rem; }
+
+  .phone-landscape.home-page .hero-with-featured-event .hero-waveform {
+    top: 57%;
+    height: 20px;
+  }
+
+  .phone-landscape.home-page .hero-with-featured-event > .featured-event--hero {
+    bottom: 12px;
+  }
+
+  .tablet-layout.phone-landscape.home-page .presenter-bubble {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: auto;
+  }
+}
+
+/* Keep the tablet-landscape slogan below the sticky masthead at both common
+   iPad sizes and near-square responsive preview widths. */
+@media (min-width: 768px) and (max-width: 1024px) and (min-height: 521px) and (orientation: landscape) {
+  .tablet-layout.home-page .hero-with-featured-event .hero-intro {
+    position: absolute;
+    top: clamp(140px, 20vh, 190px);
+    left: clamp(28px, 6vw, 64px);
+    width: min(calc(100% - 2 * clamp(28px, 6vw, 64px)), 760px);
+    margin: 0;
+    transform: none;
+  }
+}
+
+/* Keep broadcast hours over the right portion of the visualiser across
+   laptop/tablet widths. The partner row should not stretch farther right than
+   the waveform beneath it. */
+@media (min-width: 1025px) and (max-width: 1919px) {
+  .home-page .hero-with-featured-event .hero-status-slot {
+    width: clamp(170px, 18vw, 250px);
+    margin-right: clamp(24px, 5vw, 72px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  .tablet-layout.home-page .hero-brand > .listen-row {
+    width: min(48vw, 500px);
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-status-slot {
+    width: 165px;
+    margin-right: 16px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .tablet-layout.home-page .hero-brand > .listen-row {
+    width: min(44vw, 390px);
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-status-slot {
+    width: clamp(155px, 20vw, 205px);
+    margin-right: 10px;
+  }
+}
+
+/* On phones, align the row to the visualiser's centered width and move both
+   down together so the headline has breathing room without reducing their gap. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event .hero-brand > .listen-row {
+    top: calc(max(205px, 52.5%) + 12px);
+    right: auto;
+    left: 50%;
+    width: min(88vw, 540px);
+    transform: translateX(-50%);
+  }
+
+  .home-page .hero-with-featured-event .hero-status-slot {
+    margin-right: clamp(0px, 1.8vw, 8px);
+  }
+
+  .home-page .hero-with-featured-event .hero-waveform {
+    top: calc(max(205px, 52.5%) + 60px);
+  }
+}
+
+@media (max-width: 360px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event .hero-brand > .listen-row { top: 226px; }
+  .home-page .hero-with-featured-event .hero-waveform { top: 296px; }
+}
+
+/* Surface Duo's narrow portrait canvas needs the artist callout in the open
+   lower-right image area, away from the partner row and waveform. */
+@media (min-width: 480px) and (max-width: 767px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event .hero-artist-idle {
+    right: 16px;
+    left: auto;
+    width: min(42%, 190px);
+    text-align: right;
+    justify-items: end;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle-statement {
+    text-align: right;
+  }
+}
+
+@media (max-width: 1024px) and (max-height: 520px) and (orientation: landscape) {
+  .phone-landscape.home-page .hero-brand > .listen-row {
+    width: min(50vw, 400px);
+  }
+
+  .phone-landscape.home-page .hero-with-featured-event .hero-status-slot {
+    width: 145px;
+    margin-right: 8px;
+  }
+}
+
+/* Align tablet/laptop broadcast hours with the visual right edge of the
+   headline block. Keep the label on one line at the 1024px laptop preset. */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  .tablet-layout.home-page .hero-brand > .listen-row {
+    position: absolute;
+    right: auto;
+    left: clamp(28px, 6vw, 64px);
+    width: clamp(320px, 34vw, 390px);
+    margin: 0;
+    flex-wrap: nowrap;
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-status-slot {
+    width: 195px;
+    margin: 0;
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-broadcasting {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .tablet-layout.home-page .hero-brand > .listen-row {
+    width: min(57vw, 560px);
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-status-slot {
+    width: clamp(180px, 21vw, 210px);
+    margin-right: 0;
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-broadcasting {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+/* iPad Air landscape is a touch-tablet layout even at 1180px wide. Put the
+   slogan below the sticky masthead, then place the partner row and waveform
+   underneath it instead of inheriting the wide-desktop positions. */
+@media (min-width: 1025px) and (max-width: 1200px) and (max-height: 900px) and (orientation: landscape) {
+  .tablet-layout.home-page .hero-with-featured-event .hero-intro {
+    position: absolute;
+    top: clamp(120px, 15svh, 148px);
+    left: clamp(28px, 6vw, 70px);
+    width: min(48vw, 560px);
+    margin: 0;
+    transform: none;
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-landscape-title {
+    font-size: clamp(3rem, 5vw, 3.8rem);
+    line-height: 0.94;
+  }
+
+  .tablet-layout.home-page .hero-brand > .listen-row {
+    position: absolute;
+    top: clamp(270px, 33svh, 300px);
+    left: clamp(28px, 6vw, 70px);
+    width: min(32vw, 380px);
+    margin: 0;
+    flex-wrap: nowrap;
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-status-slot {
+    width: 195px;
+    margin: 0;
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-broadcasting {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-waveform {
+    top: clamp(342px, 42svh, 372px);
+    left: clamp(28px, 6vw, 70px);
+    width: min(44vw, 520px);
+    transform: none;
+  }
+}
+
+/* Phone canvases keep the partner logos and artist callout, while removing
+   the broadcast slogan and waveform in both orientations. */
+@media (max-width: 767px) and (orientation: portrait),
+       (max-width: 767px) and (orientation: landscape),
+       (max-width: 1024px) and (max-height: 520px) and (orientation: landscape) {
+  .home-page .hero-with-featured-event .hero-broadcasting,
+  .home-page .hero-with-featured-event .hero-waveform {
+    display: none !important;
+  }
+}
+
+/* Phone-only adjustments for the current event campaign. Keep the artist
+   element and presenter bubble in the DOM so they can be restored later. */
+.nav-links .phone-presenter-login-item { display: none; }
+
+.nav-links .phone-presenter-login-action {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: 600 1rem var(--font-cond);
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-shadow: 0 1px 2px #000, 0 0 6px #000, 0 0 14px rgba(0, 0, 0, 0.98), 0 0 24px rgba(0, 0, 0, 0.82);
+  cursor: pointer;
+}
+
+.nav-links .phone-presenter-login-action:is(:hover, :focus-visible) { color: var(--red); }
+.nav-links .phone-presenter-login-action:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+@media (max-width: 767px) and (orientation: portrait),
+       (max-width: 767px) and (orientation: landscape),
+       (max-width: 1024px) and (max-height: 520px) and (orientation: landscape) {
+  .nav-links .phone-presenter-login-item { display: block; }
+  .nav-links .phone-presenter-login-action .nav-link-icon { display: block; }
+
+  /* Keep the login available from the phone menu while retaining the
+     floating presenter control in the DOM for other screen sizes. */
+  html body .presenter-bubble { display: none !important; }
+}
+
+/* Keep the portrait artist callout markup and playback state intact for a
+   later reintroduction; landscape phones continue to use their own placement. */
+@media (max-width: 767px) and (orientation: portrait) {
+  html body.home-page .hero-with-featured-event .hero-artist-idle { display: none !important; }
+}
+
+/* Give the Surface Duo portrait headline and partner row a little more air,
+   then lower the event card and let its flyer stretch to the copy height. */
+@media (min-width: 480px) and (max-width: 767px) and (orientation: portrait) {
+  html body.home-page .hero-with-featured-event .hero-brand > .listen-row {
+    top: calc(max(205px, 52.5%) + 24px);
+  }
+
+  html body.home-page .hero-with-featured-event > .featured-event--hero {
+    bottom: max(4px, env(safe-area-inset-bottom));
+  }
+
+  html body.home-page .hero-with-featured-event .featured-event-feature {
+    grid-template-columns: clamp(124px, 24vw, 138px) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  html body.home-page .hero-with-featured-event .featured-event-artwork {
+    height: 100%;
+    min-height: 100%;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+
+  html body.home-page .hero-with-featured-event .featured-event-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* The folded phone's landscape canvas is short enough that previous tablet
+   rules could hide or strip the two-tone slogan. Restore its full treatment
+   and keep WE PLAY in the open lower-right corner above the event. */
+.phone-landscape.home-page .hero-with-featured-event .hero-intro {
+  position: absolute;
+  top: clamp(82px, 20vh, 112px);
+  right: auto;
+  bottom: auto;
+  left: max(22px, env(safe-area-inset-left));
+  display: block !important;
+  width: min(58%, 460px);
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  transform: none;
+  z-index: 7;
+  visibility: visible;
+  opacity: 1;
+}
+
+.phone-landscape.home-page .hero-with-featured-event .hero-landscape-title {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  color: #fff;
+  font-family: var(--font-cond);
+  font-size: clamp(1.75rem, 5vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  line-height: 0.94;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+  text-transform: uppercase;
+}
+
+.phone-landscape.home-page .hero-with-featured-event .hero-landscape-title > span:first-child { display: block; }
+.phone-landscape.home-page .hero-with-featured-event .hero-title-last-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34em;
+  white-space: nowrap;
+}
+.phone-landscape.home-page .hero-with-featured-event .hero-landscape-title > span:first-child { color: #fff; }
+.phone-landscape.home-page .hero-with-featured-event .hero-title-last-line { color: var(--red); }
+
+.phone-landscape.home-page .hero-with-featured-event .hero-artist-idle {
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: auto;
+  width: min(30%, 190px);
+  z-index: 9;
+}
+
+/* On every larger canvas that retains the waveform and status cell, extend
+   the partner row to the waveform's measured right edge. */
+@media (min-width: 768px) {
+  html body.home-page .hero-brand > .listen-row {
+    width: var(--hero-wave-aligned-row-width, 100%);
+    justify-content: flex-start;
+  }
+
+  html body.tablet-layout.home-page .hero-brand > .listen-row {
+    width: var(--hero-wave-aligned-row-width, 100%);
+  }
+
+  html body.home-page .hero-brand > .listen-row > .hero-status-slot {
+    position: relative;
+    flex: 0 0 auto;
+    display: grid;
+    align-items: center;
+    width: clamp(170px, 18vw, 250px);
+    min-width: 0;
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  html body.home-page .hero-brand > .listen-row > .hero-status-slot > .hero-broadcasting,
+  html body.home-page .hero-brand > .listen-row > .hero-status-slot > .hero-playing-content {
+    grid-area: 1 / 1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  html body.home-page .hero-brand > .listen-row > .hero-status-slot > .hero-broadcasting {
+    position: static !important;
+    inset: auto !important;
+    width: 100%;
+  }
+
+  html body.home-page .hero-brand > .listen-row > .hero-status-slot > .hero-playing-content {
+    position: static !important;
+    inset: auto !important;
+    display: grid;
+    width: 100%;
+    max-width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(12px);
+    transition: opacity 0.35s ease, transform 0.45s ease, visibility 0s linear 0.45s;
+  }
+
+  html body.home-page .hero-with-featured-event:has(.hero-now-playing.is-playing) .hero-status-slot > .hero-broadcasting,
+  html body.home-page .hero-with-featured-event:has(.hero-now-playing.is-connecting) .hero-status-slot > .hero-broadcasting {
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0s, 0.3s;
+  }
+
+  html body.home-page .hero-with-featured-event:has(.hero-now-playing.is-playing) .hero-status-slot > .hero-playing-content,
+  html body.home-page .hero-with-featured-event:has(.hero-now-playing.is-connecting) .hero-status-slot > .hero-playing-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    transition-delay: 0.08s, 0.08s, 0s;
+  }
+}
+
+/* Treat the broadcast message like the live-player meta: red status label,
+   red indicator, and a white condensed value line. */
+.home-page .hero-with-featured-event .hero-broadcasting {
+  align-items: flex-start;
+  gap: 0;
+  text-align: left;
+}
+
+html body.home-page .hero-with-featured-event .hero-broadcasting {
+  width: 100%;
+  margin: 0;
+}
+
+html body.tablet-layout.home-page .hero-with-featured-event .hero-broadcasting {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.home-page .hero-with-featured-event .hero-broadcasting .broadcasting-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.15rem;
+  color: var(--red);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+}
+
+.home-page .hero-with-featured-event .hero-broadcasting .broadcasting-label::before {
+  content: '';
+  width: 0.42rem;
+  height: 0.42rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 8px rgba(204, 0, 0, 0.45);
+  opacity: 0.72;
+}
+
+.home-page .hero-with-featured-event .hero-broadcasting .broadcasting-hours {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-cond);
+  font-size: clamp(0.95rem, 1.55vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+html body.tablet-layout.home-page .hero-with-featured-event .hero-broadcasting .broadcasting-label,
+html body.tablet-layout.home-page .hero-with-featured-event .hero-broadcasting .broadcasting-hours {
+  text-align: left;
+}
+
+/* The Surface Duo's 540px portrait view has open space by the collarbone
+   below the flyer; keep WE PLAY in that lower-right pocket. */
+@media (min-width: 480px) and (max-width: 767px) and (orientation: portrait) {
+  .home-page .hero-with-featured-event > .featured-event--hero {
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+
+  .home-page .hero-with-featured-event .featured-event-feature {
+    grid-template-columns: clamp(82px, 20vw, 108px) minmax(0, 1fr);
+  }
+
+  .home-page .hero-with-featured-event > .featured-event--hero {
+    right: auto;
+    width: min(70%, 390px);
+  }
+
+  .home-page .hero-with-featured-event .hero-now-playing,
+  .home-page .hero-with-featured-event .hero-artist-idle {
+    z-index: 7;
+  }
+
+  .home-page .hero-with-featured-event .hero-artist-idle {
+    bottom: clamp(24px, 4vh, 34px);
+    right: 18px;
+    left: auto;
+    width: min(26vw, 140px);
+    justify-items: end;
+    text-align: right;
+  }
+}
+
+/* One compact landscape-phone composition covers short iPhones and the
+   taller Surface Duo foldable. Keep headline, badges, flyer and WE PLAY in
+   separate zones; do not let desktop/tablet positioning leak through. */
+.tablet-layout.phone-landscape.home-page .hero {
+  --desktop-hero-min-height: clamp(360px, calc(100svh - 120px), 520px);
+  height: var(--desktop-hero-min-height);
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.tablet-layout.phone-landscape.home-page .hero-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+
+.tablet-layout.phone-landscape.home-page .hero-inner,
+.tablet-layout.phone-landscape.home-page .hero-brand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.phone-landscape.home-page .hero-brand > .hero-logo-frame { display: none !important; }
+
+.phone-landscape.home-page .hero-with-featured-event .hero-intro {
+  position: absolute;
+  top: clamp(82px, 20vh, 112px);
+  right: auto;
+  bottom: auto;
+  left: max(22px, env(safe-area-inset-left));
+  display: block !important;
+  width: min(58%, 460px);
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  transform: none;
+}
+
+.phone-landscape.home-page .hero-with-featured-event .hero-landscape-title {
+  display: block;
+  font-size: clamp(1.75rem, 5vw, 2.65rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+}
+
+.phone-landscape.home-page .hero-with-featured-event .hero-title-last-line { white-space: nowrap; }
+
+.phone-landscape.home-page .hero-brand > .listen-row {
+  position: absolute;
+  top: clamp(170px, 43vh, 210px);
+  right: auto;
+  bottom: auto;
+  left: max(24px, env(safe-area-inset-left));
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  width: min(45vw, 360px);
+  height: 28px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+  transform: none;
+}
+
+.phone-landscape.home-page .hero-brand > .listen-row .listen-modes { display: none !important; }
+.phone-landscape.home-page .hero-brand > .listen-row .listen-logos { height: 26px; gap: 7px; }
+.phone-landscape.home-page .hero-brand > .listen-row .alexa-badge,
+.phone-landscape.home-page .hero-brand > .listen-row .ppl-logo { max-height: 25px; }
+.phone-landscape.home-page .hero-with-featured-event .hero-status-slot { width: auto; flex: 1 1 auto; margin: 0; }
+
+.phone-landscape.home-page .hero-now-playing {
+  position: absolute;
+  inset: 0;
+  display: block !important;
+  width: auto;
+  height: 100%;
+  margin: 0;
+  pointer-events: none;
+}
+
+.phone-landscape.home-page .hero-with-featured-event .hero-artist-idle {
+  position: absolute;
+  display: grid;
+  justify-items: end;
+  gap: 0.15rem;
+  top: auto;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: clamp(88px, 24vh, 110px);
+  left: auto;
+  width: min(32%, 200px);
+  text-align: right;
+  justify-items: end;
+  transform: none;
+}
+
+.phone-landscape.home-page .hero-with-featured-event .hero-artist-idle-statement { font-size: clamp(1rem, 3.2vw, 1.4rem); }
+.phone-landscape.home-page .hero-with-featured-event .hero-artist-idle-statement {
+  display: grid;
+  justify-items: end;
+  gap: 0.02em;
+  color: #fff;
+  font: 800 clamp(1rem, 3.2vw, 1.4rem)/0.95 var(--font-cond);
+  text-transform: uppercase;
+  text-align: right;
+  line-height: 0.95;
+  text-shadow: 0 2px 12px rgba(0,0,0,.9);
+}
+.phone-landscape.home-page .hero-with-featured-event .hero-artist-idle-name {
+  display: block;
+  color: #f0c545;
+  font-size: clamp(0.85rem, 2.6vw, 1.1rem);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.phone-landscape.home-page .hero-with-featured-event > .featured-event--hero {
+  right: auto;
+  bottom: 12px;
+  left: max(22px, env(safe-area-inset-left));
+  width: min(62%, 430px);
+  max-width: 430px;
+}
+
+.phone-landscape.home-page .hero-with-featured-event .featured-event-feature {
+  grid-template-columns: clamp(68px, 12vw, 86px) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.phone-landscape.home-page .hero-with-featured-event .featured-event-kicker { margin-bottom: 0.2rem; font-size: 0.55rem; }
+.phone-landscape.home-page .hero-with-featured-event .featured-event-copy h2 { font-size: clamp(1.1rem, 2.5vw, 1.45rem); }
+.phone-landscape.home-page .hero-with-featured-event .featured-event-tour { margin-top: 0.1rem; font-size: 0.58rem; }
+.phone-landscape.home-page .hero-with-featured-event .featured-event-details-trigger { min-height: 30px; padding: 0.35rem 0.6rem; font-size: 0.58rem; }
+
+.phone-landscape.home-page .hero-with-featured-event .hero-waveform,
+.phone-landscape.home-page .hero-with-featured-event .hero-broadcasting { display: none !important; }
+
+.phone-landscape.home-page .hero-phone-disclosure-toggle,
+.phone-landscape.home-page .hero-with-featured-event .hero-intro-panel {
+  display: none !important;
+}
+
+.phone-landscape.home-page .hero-with-featured-event .hero-now-playing {
+  z-index: 8;
+}
+
+/* Mid-size tablets: share the visible headline line width with the partner row,
+   so the right-aligned broadcast/player cell ends directly under its right edge. */
+@media (min-width: 768px) and (max-width: 1200px) and (orientation: landscape),
+       (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .tablet-layout.home-page .hero-brand > .listen-row {
+    width: min(var(--hero-headline-line-width, clamp(320px, 34vw, 390px)), calc(100% - 2 * var(--tablet-hero-inset)));
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-status-slot {
+    width: clamp(145px, 18vw, 210px);
+    flex: 0 1 clamp(145px, 18vw, 210px);
+    margin: 0 0 0 auto;
+  }
+
+  .tablet-layout.home-page .hero-with-featured-event .hero-broadcasting {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  .tablet-layout.home-page .hero-with-featured-event .broadcasting-hours {
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+}
+
+/* Laptop (including the 1024px preset): match the heading's visible first-line
+   width without affecting the approved Laptop L and 4K compositions. */
+@media (min-width: 900px) and (max-width: 1200px) and (min-aspect-ratio: 4 / 3) and (hover: hover) and (pointer: fine) {
+  .home-page .hero-brand > .listen-row {
+    width: min(var(--hero-headline-line-width, clamp(320px, 34vw, 390px)), 56%);
+  }
+
+  .home-page .hero-with-featured-event .hero-status-slot {
+    width: clamp(145px, 18vw, 185px);
+    flex: 0 1 clamp(145px, 18vw, 185px);
+  }
+
+  .home-page .hero-with-featured-event .hero-broadcasting {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+/* Phone-sized canvases never show the broadcaster or waveform, even when a
+   short landscape breakpoint reintroduces desktop/tablet display rules. */
+@media (max-width: 767px) and (orientation: portrait),
+       (max-width: 767px) and (orientation: landscape),
+       (max-width: 1024px) and (max-height: 520px) and (orientation: landscape) {
+  html body.home-page .hero-brand > .listen-row .hero-status-slot,
+  html body.home-page .hero-with-featured-event .hero-broadcasting,
+  html body.home-page .hero-with-featured-event .hero-waveform {
+    display: none !important;
+  }
+}
+
+/* Final phone refinements: these follow the legacy short-landscape rules so
+   they remain authoritative while leaving the original elements in place. */
+@media (min-width: 480px) and (max-width: 767px) and (orientation: portrait) {
+  html body.home-page .hero-with-featured-event > .featured-event--hero {
+    translate: 0 12px;
+  }
+}
+
+.phone-landscape.home-page .hero-with-featured-event .hero-now-playing {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: 100%;
+  transform: none;
+}
+
+.phone-landscape.home-page .hero-with-featured-event .hero-artist-idle {
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: auto;
+  transform: none !important;
+}
+
+/* Tablet callout follows the ticket feature's vertical center so both blocks
+   stay in line as the card scales between portrait and landscape layouts. */
+body.tablet-event-artist-centered.home-page .hero-with-featured-event .hero-artist-idle {
+  top: var(--tablet-event-artist-top, 50%);
+  bottom: auto;
+  transform: translateY(-50%) !important;
 }

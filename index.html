@@ -29,7 +29,7 @@
   <meta name="twitter:image:alt" content="Signature Radio UK logo" />
 
   <title>Signature Radio UK — The Soundtrack Of Your Life</title>
-  <link rel="stylesheet" href="styles.css?v=neutral-masthead-v63-20261130" />
+  <link rel="stylesheet" href="styles.css?v=tablet-event-alignment-v156-20261209" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Barlow:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
@@ -74,7 +74,7 @@
   <div id="ticker-mount"></div>
   <div id="nav-mount"></div>
 
-  <header class="hero" id="siteHero" role="banner">
+  <header class="hero hero-with-featured-event" id="siteHero" role="banner">
     <div class="hero-content">
       <div class="hero-inner">
         <div class="hero-brand">
@@ -92,9 +92,11 @@
               </div>
               <img src="PPL_Logo_Gradient_WhiteFill_RGB.png" alt="PPL" class="ppl-logo" />
             </div>
-            <div class="hero-broadcasting">
-              <p class="broadcasting-label">BROADCASTING</p>
-              <p class="broadcasting-hours">24 HOURS A DAY</p>
+            <div class="hero-status-slot">
+              <div class="hero-broadcasting" aria-label="Broadcasting 24 hours a day">
+                <p class="broadcasting-label">BROADCASTING</p>
+                <p class="broadcasting-hours">24 HOURS A DAY</p>
+              </div>
             </div>
           </div>
           <p class="hero-web-address">signatureradio.uk</p>
@@ -110,12 +112,12 @@
                       <path class="hero-intro-icon-vertical" d="M8 3v10" />
                     </svg>
                   </button>
-                  <a class="hero-intro-toggle" id="heroAboutLink" href="#about" aria-label="Open information about Signature Radio UK">
+                  <a class="hero-intro-toggle" id="heroAboutLink" href="#featured-event" aria-label="Jump to The S.O.S. Band featured event">
                     <svg class="hero-intro-icon" viewBox="0 0 16 16" aria-hidden="true">
                       <path class="hero-intro-icon-horizontal" d="M3 8h10" />
                       <path class="hero-intro-icon-vertical" d="M8 3v10" />
                     </svg>
-                    <span class="hero-intro-toggle-label">ABOUT SIGNATURE RADIO UK</span>
+                    <span class="hero-intro-toggle-label">S.O.S. Band tickets</span>
                   </a>
                 </span>
               </span>
@@ -130,6 +132,48 @@
         </div>
       </div>
     </div>
+    <!-- Featured event for the current campaign. The player remains a separate
+         display below and continues to use its original playback behavior. -->
+    <section class="featured-event featured-event--hero" id="featured-event" aria-labelledby="sos-band-feature-title">
+      <div class="container">
+        <div class="featured-event-feature">
+          <a class="featured-event-artwork" href="https://bristolbeacon.org/whats-on/the-sos-band/" target="_blank" rel="noopener noreferrer" aria-label="View tickets for The S.O.S. Band at Bristol Beacon">
+            <img src="assets/sos-band-flyer.jpeg" alt="Flyer for The S.O.S. Band ‘Just Be Good To Me’ 45th Anniversary Tour with special guests Loose Ends, Saturday 5 June 2027 at Bristol Beacon." fetchpriority="high" decoding="async" />
+          </a>
+          <div class="featured-event-copy">
+            <p class="featured-event-kicker">The S.O.S. Band · Bristol Beacon</p>
+            <h2 id="sos-band-feature-title"><a class="featured-event-booking-link" href="https://bristolbeacon.org/whats-on/the-sos-band/" target="_blank" rel="noopener noreferrer">Book your tickets<span aria-hidden="true"> ↗</span></a></h2>
+            <p class="featured-event-tour">“Just Be Good To Me” 45th Anniversary Tour</p>
+            <button class="featured-event-details-trigger" id="featuredEventDetailsOpen" type="button" aria-haspopup="dialog" aria-controls="featuredEventDetails">Event details &amp; map <span aria-hidden="true">+</span></button>
+          </div>
+        </div>
+      </div>
+      <dialog class="featured-event-dialog" id="featuredEventDetails" aria-labelledby="featuredEventDialogTitle">
+        <div class="featured-event-dialog-inner">
+          <div class="featured-event-dialog-header">
+            <div>
+              <p class="featured-event-kicker">Featured event</p>
+              <h2 id="featuredEventDialogTitle">The S.O.S. Band</h2>
+            </div>
+            <button class="featured-event-dialog-close" type="button" aria-label="Close event details">×</button>
+          </div>
+          <p class="featured-event-dialog-tour">“Just Be Good To Me” 45th Anniversary Tour</p>
+          <p class="featured-event-guests">With special guests <strong>Loose Ends</strong></p>
+          <dl class="featured-event-details">
+            <div><dt>Date</dt><dd>Saturday 5 June 2027</dd></div>
+            <div><dt>Time</dt><dd>19:30</dd></div>
+            <div><dt>Venue</dt><dd>Beacon Hall, Bristol Beacon</dd></div>
+          </dl>
+          <div class="featured-event-map-wrap">
+            <iframe class="featured-event-map" title="Map showing Bristol Beacon in Google Maps" data-src="https://www.google.com/maps?q=Beacon+Hall,+Bristol+Beacon&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="featured-event-dialog-actions">
+            <a class="btn-primary featured-event-ticket" href="https://bristolbeacon.org/whats-on/the-sos-band/" target="_blank" rel="noopener noreferrer">View tickets</a>
+            <a class="featured-event-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Beacon+Hall%2C+Bristol+Beacon" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+          </div>
+        </div>
+      </dialog>
+    </section>
     <div class="hero-now-playing" id="heroNowPlayingSlot" aria-label="Now playing">
       <div class="hero-artist-idle" id="heroArtistIdle" aria-label="Artists played by Signature Radio UK">
         <span class="hero-artist-idle-statement">
@@ -167,7 +211,37 @@
 
   <main>
 
+
+
     <section class="announcement" aria-label="Major announcement">
+      <div class="announcement-snow-cap" aria-hidden="true">
+        <svg viewBox="0 0 1000 44" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="dabSnowBody" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="44">
+              <stop offset="0" stop-color="#f8fbff" />
+              <stop offset="0.22" stop-color="#eef3f7" />
+              <stop offset="0.58" stop-color="#dbe3e9" />
+              <stop offset="0.82" stop-color="#b7c4ce" />
+              <stop offset="1" stop-color="#8495a2" />
+            </linearGradient>
+          </defs>
+          <!-- A low settled layer with separate, irregular piles and a few weighted overhangs. -->
+          <path d="M0 19 C52 18 87 22 137 20 C184 18 218 22 263 21 C317 19 356 19 403 21 C451 23 493 19 541 20 C592 22 627 19 675 20 C722 21 769 19 817 21 C871 23 928 19 1000 20 L1000 42 L0 42 Z" fill="url(#dabSnowBody)" />
+          <path d="M12 20 C31 18 41 11 57 8 C73 5 83 11 94 16 C104 20 117 19 132 20 C113 23 91 26 70 25 C47 24 25 25 12 20 Z" fill="url(#dabSnowBody)" />
+          <path d="M154 20 C173 18 183 10 197 7 C211 4 220 11 230 16 C240 21 253 20 269 21 C248 24 224 26 204 25 C183 24 166 24 154 20 Z" fill="url(#dabSnowBody)" />
+          <path d="M322 20 C341 18 352 12 367 10 C381 8 391 13 403 17 C414 20 428 19 442 20 C421 24 393 26 370 25 C349 24 333 24 322 20 Z" fill="url(#dabSnowBody)" />
+          <path d="M468 20 C488 19 500 11 517 9 C535 7 549 12 565 16 C579 20 595 20 612 20 C591 23 559 25 535 24 C510 24 482 23 468 20 Z" fill="url(#dabSnowBody)" />
+          <path d="M654 20 C672 19 684 13 697 10 C712 7 722 13 733 17 C743 21 758 20 773 21 C752 24 727 27 706 25 C685 24 666 24 654 20 Z" fill="url(#dabSnowBody)" />
+          <path d="M805 21 C823 19 834 13 847 11 C863 8 873 14 883 18 C895 23 908 21 925 20 C906 25 880 28 858 26 C836 25 817 25 805 21 Z" fill="url(#dabSnowBody)" />
+          <path d="M925 20 C941 17 950 13 963 13 C978 13 988 19 1000 19 L1000 23 C984 24 975 27 968 31 C960 36 954 34 950 29 C945 24 940 22 933 23 Z" fill="url(#dabSnowBody)" />
+          <path d="M88 19 C99 19 106 21 111 25 C116 29 120 31 125 28 C130 25 132 21 139 20 L139 34 C129 35 123 39 116 38 C105 37 103 30 98 26 C94 23 91 22 87 22 Z M520 10 C531 10 539 14 544 19 C549 24 553 29 559 27 C565 25 568 20 576 19 L576 36 C566 37 560 41 551 40 C539 39 536 31 531 25 C527 20 523 18 518 18 Z M842 16 C852 16 860 20 864 25 C869 30 873 33 879 30 C884 27 887 22 894 21 L894 35 C884 37 879 41 870 40 C859 39 857 32 852 27 C848 23 844 22 840 22 Z" fill="url(#dabSnowBody)" />
+          <path d="M24 17 C35 13 44 10 54 9 M176 17 C185 13 192 10 199 9 M348 17 C358 14 365 12 373 12 M492 15 C502 9 510 7 519 7 M678 17 C687 14 695 12 702 12 M826 18 C835 15 842 14 849 14 M943 18 C950 16 956 15 962 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".34" />
+          <g fill="#fff" opacity=".44">
+            <circle cx="146" cy="17" r=".85" /><circle cx="298" cy="18" r=".7" /><circle cx="453" cy="18" r=".9" />
+            <circle cx="632" cy="18" r=".8" /><circle cx="787" cy="18" r=".75" /><circle cx="914" cy="19" r=".8" />
+          </g>
+        </svg>
+      </div>
       <div class="container">
         <h2 class="announcement-title">NOW ON DAB DIGITAL RADIO</h2>
         <p>Signature Radio UK is <strong>live on DAB Digital Radio</strong>. Broadcasting across Bristol, North Somerset, and South Gloucestershire — reaching <strong>1.2 million people</strong>. Tune in and spread the word.</p>
@@ -292,8 +366,8 @@
 
   <div id="footer-mount"></div>
 
-  <script src="partials.js?v=masthead-sticky-state-v1-20261130"></script>
-  <script src="main.js?v=christmas-client-preview-v2-20261130"></script>
+    <script src="partials.js?v=tablet-event-artist-center-v9-20261209"></script>
+    <script src="main.js?v=phone-presenter-menu-v71-20261209"></script>
   <script src="supabase-config.js"></script>
   <script src="presenter-auth.js?v=release-metadata-security-v41-20261103"></script>
   <script src="router.js?v=laptop-image-align-v54-20261130"></script>

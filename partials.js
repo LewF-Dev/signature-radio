@@ -7,7 +7,7 @@
 
   // Keep larger touch tablets in the same composition when rotated.
   const tabletLayoutQuery = window.matchMedia('(min-width: 768px) and (max-width: 1024px), (min-width: 768px) and (max-width: 1366px) and (pointer: coarse), (min-width: 1025px) and (max-width: 1200px) and (max-height: 900px) and (orientation: landscape)');
-  const landscapePhoneQuery = window.matchMedia('(max-width: 1024px) and (max-height: 520px) and (orientation: landscape)');
+  const landscapePhoneQuery = window.matchMedia('(max-width: 767px) and (orientation: landscape), (max-width: 1024px) and (max-height: 520px) and (orientation: landscape)');
 
   /* ── Ticker ─────────────────────────────────────── */
   const tickerText = 'Signature Radio UK - The Soundtrack Of Your Life - Now Live on DAB Digital Radio - Join The Revolution - Follow us @SignatureRadioUK';
@@ -54,6 +54,7 @@
       <li><a href="/contact"><span class="nav-link-content">${navIcon('contact')}<span class="nav-link-label">CONTACT</span></span></a></li>
       <li><a href="https://drive.google.com/drive/folders/1xrrHW_wQUVmA8ssQkFez8WtezYM5hQze" target="_blank" rel="noopener"><span class="nav-link-content">${navIcon('archive')}<span class="nav-link-label">ARCHIVE</span></span></a></li>
       <li class="nav-dashboard-item" id="navDashboardItem"><a href="/live-chat" id="navDashboardLink"><span class="nav-link-content">${navIcon('chat')}<span class="nav-link-label">LIVE CHAT</span></span></a></li>
+      <li class="phone-presenter-login-item"><button class="phone-presenter-login-action" id="phonePresenterLoginAction" type="button"><span class="nav-link-content">${navIcon('presenters')}<span class="nav-link-label">PRESENTER LOGIN</span></span></button></li>
     </ul>
     <div class="player-widget" id="playerWidget">
       <div class="player-meta">
@@ -502,6 +503,9 @@
     const heroAboutLink = hero ? document.getElementById('heroAboutLink') : null;
     const heroDiscoveryControl = hero ? hero.querySelector('.hero-discovery-control') : null;
     const heroTitleLastLine = hero ? hero.querySelector('.hero-title-last-line') : null;
+    const heroHeadlineLine = hero ? hero.querySelector('.hero-landscape-title > span:first-child') : null;
+    const heroListenRow = heroBrand ? heroBrand.querySelector('.listen-row') : null;
+    const heroWaveform = hero ? hero.querySelector('.hero-waveform') : null;
     const controlRow = document.getElementById('pagePhoneControlRow');
     const menuSlot = document.getElementById('pagePhoneMenuSlot');
     const playerSlot = document.getElementById('pagePhonePlayerSlot');
@@ -512,8 +516,80 @@
 
     const usePhoneHero = window.matchMedia('(max-width: 767px) and (orientation: portrait)').matches || landscapePhoneQuery.matches;
     const useTabletLayout = tabletLayoutQuery.matches || landscapePhoneQuery.matches;
+    const tabletArtistAlignmentQuery = window.matchMedia(
+      '(min-width: 768px) and (max-width: 1366px) and (orientation: portrait), ' +
+      '(min-width: 768px) and (max-width: 1366px) and (orientation: landscape) and (pointer: coarse), ' +
+      '(min-width: 1025px) and (max-width: 1200px) and (max-height: 900px) and (orientation: landscape)'
+    );
+    const alignArtistWithEvent = useTabletLayout && !landscapePhoneQuery.matches && tabletArtistAlignmentQuery.matches;
     document.body.classList.toggle('tablet-layout', useTabletLayout);
     document.body.classList.toggle('phone-landscape', landscapePhoneQuery.matches);
+    document.body.classList.toggle('tablet-event-artist-centered', alignArtistWithEvent);
+    const heroArtistIdle = heroNowPlaying ? heroNowPlaying.querySelector('.hero-artist-idle') : null;
+    const featuredEvent = hero ? hero.querySelector('.featured-event--hero') : null;
+    const updateTabletArtistAlignment = function () {
+      if (!document.body.classList.contains('tablet-event-artist-centered') ||
+          !heroNowPlaying || !heroArtistIdle || !featuredEvent) {
+        heroNowPlaying?.style.removeProperty('--tablet-event-artist-top');
+        return;
+      }
+      const nowPlayingRect = heroNowPlaying.getBoundingClientRect();
+      const eventRect = featuredEvent.getBoundingClientRect();
+      if (!nowPlayingRect.height || !eventRect.height) return;
+      const artistTop = eventRect.top + eventRect.height / 2 - nowPlayingRect.top;
+      heroNowPlaying.style.setProperty('--tablet-event-artist-top', `${Math.round(artistTop)}px`);
+    };
+    const previousAlignmentObserver = heroNowPlaying && heroNowPlaying.__tabletEventAlignmentObserver;
+    if (previousAlignmentObserver) previousAlignmentObserver.disconnect();
+    if (alignArtistWithEvent) {
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(updateTabletArtistAlignment);
+      });
+      if (document.fonts?.ready) document.fonts.ready.then(updateTabletArtistAlignment);
+      if (window.ResizeObserver && hero && featuredEvent && heroNowPlaying) {
+        const alignmentObserver = new ResizeObserver(function () {
+          window.requestAnimationFrame(updateTabletArtistAlignment);
+        });
+        alignmentObserver.observe(hero);
+        alignmentObserver.observe(featuredEvent);
+        alignmentObserver.observe(heroNowPlaying);
+        heroNowPlaying.__tabletEventAlignmentObserver = alignmentObserver;
+      }
+    } else {
+      heroNowPlaying?.style.removeProperty('--tablet-event-artist-top');
+      if (heroNowPlaying) heroNowPlaying.__tabletEventAlignmentObserver = null;
+    }
+    if (heroHeadlineLine && heroListenRow) {
+      const syncHeadlineWidth = function () {
+        const headlineRange = document.createRange();
+        headlineRange.selectNodeContents(heroHeadlineLine);
+        const headlineWidth = headlineRange.getBoundingClientRect().width;
+        if (headlineWidth > 0) heroListenRow.style.setProperty('--hero-headline-line-width', `${Math.ceil(headlineWidth)}px`);
+      };
+      // Let the responsive classes and device-specific heading styles settle
+      // before measuring the visible headline text.
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(syncHeadlineWidth);
+      });
+      if (document.fonts?.ready) document.fonts.ready.then(syncHeadlineWidth);
+    }
+    if (heroListenRow && heroWaveform) {
+      const alignStatusRowWithWaveform = function () {
+        if (getComputedStyle(heroWaveform).display === 'none') {
+          heroListenRow.style.removeProperty('--hero-wave-aligned-row-width');
+          return;
+        }
+        const rowRect = heroListenRow.getBoundingClientRect();
+        const waveformRect = heroWaveform.getBoundingClientRect();
+        const alignedWidth = waveformRect.right - rowRect.left;
+        if (alignedWidth > 0) {
+          heroListenRow.style.setProperty('--hero-wave-aligned-row-width', `${Math.round(alignedWidth)}px`);
+        }
+      };
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(alignStatusRowWithWaveform);
+      });
+    }
     const useDesktopHomeHero = document.body.classList.contains('home-page') &&
       window.matchMedia('(min-width: 768px)').matches;
     const useComputerHomeHero = document.body.classList.contains('home-page') &&

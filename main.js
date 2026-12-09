@@ -303,6 +303,11 @@ window.SRUK_initSlideshow();
 
   // Close the overlay after a destination or presenter action is selected.
   links.addEventListener('click', function (event) {
+    if (event.target.closest('#phonePresenterLoginAction')) {
+      document.getElementById('presenterBubbleBtn')?.click();
+      setNavOpen(false);
+      return;
+    }
     if (event.target.closest('a, #heroPhonePresenterSlot button')) setNavOpen(false);
   });
 
@@ -852,6 +857,7 @@ window.SRUK_initHeroEffect = function initHeroEffect() {
     const hero = document.getElementById('siteHero');
     const heroImage = document.querySelector('#siteHero .hero-img');
     hero?.classList.toggle('hero-seasonal-snow', nextEffect === 'snow');
+    document.body.classList.toggle('seasonal-snow-active', nextEffect === 'snow');
     const hatPreview = new URLSearchParams(window.location.search).get('preview');
     const holidayImage = hatPreview === 'hat-v3'
       ? 'Signature-radio-custom-hero-2-christmas-v3.jpg'
@@ -900,12 +906,19 @@ window.SRUK_initHeroEffect();
   if (!btn || !audio) return;
 
   const phoneLightQuery = window.matchMedia('(max-width: 767px) and (orientation: portrait)');
-  const landscapePhoneQuery = window.matchMedia('(max-width: 1024px) and (max-height: 520px) and (orientation: landscape)');
+  const landscapePhoneQuery = window.matchMedia('(max-width: 767px) and (orientation: landscape), (max-width: 1024px) and (max-height: 520px) and (orientation: landscape)');
   const tabletLayoutVisualizerQuery = window.matchMedia('(min-width: 768px) and (max-width: 1024px), (min-width: 768px) and (max-width: 1366px) and (pointer: coarse), (min-width: 1025px) and (max-width: 1200px) and (max-height: 900px) and (orientation: landscape)');
   const desktopVisualizerQuery = window.matchMedia('(min-width: 768px)');
   const computerVisualizerQuery = window.matchMedia('(min-width: 1025px)');
   let lightweightVisualizer = phoneLightQuery.matches || landscapePhoneQuery.matches || tabletLayoutVisualizerQuery.matches;
   let heroDisplay = null;
+  const heroStatusSlot = document.querySelector('.hero-status-slot');
+  const heroPlayingContent = document.querySelector('#heroNowPlayingSlot > .hero-playing-content');
+  function placeHeroPlayingContent() {
+    if (!heroPlayingContent || !heroStatusSlot) return;
+    if (heroPlayingContent.parentElement !== heroStatusSlot) heroStatusSlot.appendChild(heroPlayingContent);
+  }
+  placeHeroPlayingContent();
   let visualizerBars = [];
   let audioContext = null;
   let analyser = null;
@@ -1648,4 +1661,61 @@ window.SRUK_initHeroEffect();
       localStorage.setItem('sruk_volume', slider.value);
     });
   }
+})();
+
+/* ── Featured event details ───────────────────────── */
+(function initFeaturedEventDetails() {
+  const openButton = document.getElementById('featuredEventDetailsOpen');
+  const dialog = document.getElementById('featuredEventDetails');
+  if (!openButton || !dialog || dialog.dataset.eventsBound === 'true') return;
+  dialog.dataset.eventsBound = 'true';
+
+  const closeButton = dialog.querySelector('.featured-event-dialog-close');
+  const map = dialog.querySelector('.featured-event-map');
+  let closeTimer = 0;
+
+  function closeWithTransition() {
+    if (!dialog.open || closeTimer) return;
+    dialog.classList.remove('is-visible');
+    const duration = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320;
+    if (!duration) {
+      dialog.close();
+      return;
+    }
+    closeTimer = window.setTimeout(function () {
+      closeTimer = 0;
+      dialog.close();
+    }, duration);
+  }
+
+  openButton.addEventListener('click', function () {
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = 0;
+    }
+    if (map && !map.src) map.src = map.dataset.src;
+    dialog.classList.remove('is-visible');
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    window.requestAnimationFrame(function () {
+      if (dialog.open) dialog.classList.add('is-visible');
+    });
+  });
+
+  closeButton?.addEventListener('click', function () {
+    closeWithTransition();
+  });
+
+  dialog.addEventListener('cancel', function (event) {
+    event.preventDefault();
+    closeWithTransition();
+  });
+
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) closeWithTransition();
+  });
+
+  dialog.addEventListener('close', function () {
+    dialog.classList.remove('is-visible');
+  });
 })();
